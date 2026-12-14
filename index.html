@@ -428,7 +428,7 @@ function renderHome(){
  $('#tiles').innerHTML=TILES.map((x,i)=>`<button class="tile" data-i="${i}"><span class="ic" style="background:${x[3]}">${I[x[0]]}</span><strong>${esc(x[1]=='Wi-Fi'?'Wi-Fi':t(x[1]))}</strong><small>${esc(t(x[2]))}</small></button>`).join('')+
   `<button class="tile wide" data-i="w"><span class="ic" style="background:#fff;margin:0">${I.map}</span><span><strong style="display:block">${esc(t('treas'))}</strong><small>${esc(t('treasS'))}</small></span></button>`+
   (CFG.social.length?`<button class="tile wide" data-i="s" style="background:var(--accbg)"><span class="ic" style="background:${SOC(CFG.social[0][1])[0]};margin:0">${SOC(CFG.social[0][1])[1]}</span><span><strong style="display:block">${esc(t('social'))}</strong><small>${esc(t('socialS'))}</small></span></button>`:'')+
-  (CFG.contact.length?`<button class="tile wide" data-i="c" style="background:#dff5ea"><span class="ic" style="background:#1f9d6b;margin:0">${CT('04-0000000')[1]}</span><span><strong style="display:block">${esc(t('contact'))}</strong><small>${esc(t('contactS'))}</small></span></button>`:'');
+  (CFG.contact.length?`<button class="tile wide" data-i="c" style="background:light-dark(#dff5ea,#13291f)"><span class="ic" style="background:#1f9d6b;margin:0">${CT('04-0000000')[1]}</span><span><strong style="display:block">${esc(t('contact'))}</strong><small>${esc(t('contactS'))}</small></span></button>`:'');
  renderLoyal();
 }
 const rtl=()=>document.documentElement.dir=='rtl';
