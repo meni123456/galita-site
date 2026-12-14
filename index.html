@@ -620,7 +620,7 @@ async function resize(file){
  c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85).split(',')[1];
 }
 async function aLogin(){
- if(!CFG.apiUrl){$('#alm').textContent='אזור הניהול עוד לא חובר. צריך להוסיף את כתובת הסקריפט.';return}
+ if(!CFG.apiUrl||!/github\.io$/.test(location.hostname)&&location.protocol!='file:'){$('#alm').innerHTML='מסך הניהול עובד רק באתר עצמו: <a href="https://meni123456.github.io/galita-site/#admin" target="_blank" rel="noopener">meni123456.github.io/galita-site</a>';return}
  $('#alm').textContent='בודק…';
  try{const r=await api({action:'check'});
   if(!r.ok){$('#alm').textContent=r.error=='wrong password'?'סיסמה שגויה':'שגיאה: '+(r.error||'');return}
