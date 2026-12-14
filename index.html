@@ -118,7 +118,8 @@ details.atr .ain,details.atr .ata{margin-top:6px;background:var(--card)}
 .soc{display:flex;align-items:center;gap:14px;padding:14px 4px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;min-height:56px}
 .soc:first-child{border:0}.soc .si{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
 .soc small{display:block;font-weight:400;color:var(--soft);font-size:13px;direction:ltr;text-align:start}
-.alg{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.alg span{font-size:12px;line-height:1;padding:4px 8px;border-radius:99px;background:var(--gold);color:var(--ink)}
+.alg{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.alg span.gf{background:light-dark(#dcf3e6,#173426);color:light-dark(#1d6b43,#8fdcb0);font-weight:700}
+.alg span{font-size:12px;line-height:1;padding:4px 8px;border-radius:99px;background:var(--gold);color:var(--ink)}
 .algc{display:flex;flex-wrap:wrap;gap:6px 12px}
 .map{position:relative;margin-top:14px;border-radius:22px;overflow:hidden;background:#f1dfb9;box-shadow:inset 0 0 0 3px #c9a36a}
 .map svg{display:block;width:100%;height:auto}
@@ -344,7 +345,7 @@ const R=[
 
 const L=['he','en','ru','ar'];
 CFG.social=[['Instagram','https://www.instagram.com/galitachocolate/']];
-const ALG=[['גלוטן','Gluten','Глютен','غلوتين'],['חלב','Milk','Молоко','حليب'],['ביצים','Eggs','Яйца','بيض'],['אגוזים','Nuts','Орехи','مكسرات'],['בוטנים','Peanuts','Арахис','فول سوداني'],['סויה','Soy','Соя','صويا'],['שומשום','Sesame','Кунжут','سمسم'],['דגים','Fish','Рыба','سمك']];
+const ALG=[['ללא גלוטן','Gluten-free','Без глютена','خالٍ من الغلوتين'],['גלוטן','Gluten','Глютен','غلوتين'],['חלב','Milk','Молоко','حليب'],['ביצים','Eggs','Яйца','بيض'],['אגוזים','Nuts','Орехи','مكسرات'],['בוטנים','Peanuts','Арахис','فول سوداني'],['סויה','Soy','Соя','صويا'],['שומשום','Sesame','Кунжут','سمسم'],['דגים','Fish','Рыба','سمك']];
 const algT=(h,k)=>{const a=ALG.find(x=>x[0]==h);return a?a[k]:h};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -443,7 +444,7 @@ function pinDialog(){
 function renderMenu(){
  const k=li();
  $('#chips').innerHTML=M.map((c,i)=>`<button data-c="${i}">${esc(c[0][k]||c[0][1]||c[0][0])}</button>`).join('');
- $('#menu').innerHTML=M.map((c,i)=>`<div class="cat" id="c${i}"><h3>${esc(c[0][k]||c[0][1]||c[0][0])}</h3>${c[1].map(it=>{const d=Array.isArray(it[5])?it[5]:it[5]?D[it[5]]:null;const dd=d&&(d[k]||d[1]||d[0]);const al=(it[6]||[]);return `<div class="it"><div><b>${esc(it[k]||it[1]||it[0])}</b>${dd?`<small>${esc(dd)}</small>`:''}${al.length?`<div class="alg">${al.map(a=>`<span>${esc(algT(a,k))}</span>`).join('')}</div>`:''}</div><span class="pr">${it[4]!==''&&it[4]!=null?'₪'+esc(it[4]):''}</span></div>`}).join('')}</div>`).join('')+(M.some(c=>c[1].some(it=>(it[6]||[]).length))?`<p class="note">${esc(t('algNote'))}</p>`:'');
+ $('#menu').innerHTML=M.map((c,i)=>`<div class="cat" id="c${i}"><h3>${esc(c[0][k]||c[0][1]||c[0][0])}</h3>${c[1].map(it=>{const d=Array.isArray(it[5])?it[5]:it[5]?D[it[5]]:null;const dd=d&&(d[k]||d[1]||d[0]);const al=(it[6]||[]);return `<div class="it"><div><b>${esc(it[k]||it[1]||it[0])}</b>${dd?`<small>${esc(dd)}</small>`:''}${al.length?`<div class="alg">${al.map(a=>`<span class="${a=='ללא גלוטן'?'gf':''}">${esc(algT(a,k))}</span>`).join('')}</div>`:''}</div><span class="pr">${it[4]!==''&&it[4]!=null?'₪'+esc(it[4]):''}</span></div>`}).join('')}</div>`).join('')+(M.some(c=>c[1].some(it=>(it[6]||[]).length))?`<p class="note">${esc(t('algNote'))}</p>`:'');
 }
 
 /* wifi */
@@ -609,7 +610,7 @@ function aRender(){
    <div class="arow">${inp(`i.${ci}.${ii}.1`,it[1],'ain','שם המנה')}<input class="ain pr" inputmode="decimal" data-p="i.${ci}.${ii}.2" value="${esc(it[2]||'')}" placeholder="מחיר ₪"></div>
    ${inp(`i.${ci}.${ii}.3`,it[3],'ain','תיאור (לא חובה)')}
    ${tr([[4,5],[6,7],[8,9]].map(([a,b],j)=>`<div class="alab">${LN[j+1]}</div>${inp(`i.${ci}.${ii}.${a}`,it[a],'ain','שם')}${inp(`i.${ci}.${ii}.${b}`,it[b],'ain','תיאור')}`).join(''))}
-   <div class="alab">אלרגנים</div><div class="algc">${ALG.map(a=>`<label class="chk"><input type="checkbox" data-act="alg" data-ci="${ci}" data-ii="${ii}" value="${a[0]}" ${(it[11]||'').split(/,\s*/).includes(a[0])?'checked':''}>${a[0]}</label>`).join('')}</div>
+   <div class="alab">אלרגנים וסימונים</div><div class="algc">${ALG.map(a=>`<label class="chk"><input type="checkbox" data-act="alg" data-ci="${ci}" data-ii="${ii}" value="${a[0]}" ${(it[11]||'').split(/,\s*/).includes(a[0])?'checked':''}>${a[0]}</label>`).join('')}</div>
    <div class="arow"><label class="chk"><input type="checkbox" data-act="hide" data-ci="${ci}" data-ii="${ii}" ${off?'checked':''}>מוסתר מהתפריט</label><span style="flex:1"></span><button class="ab" data-act="iup" data-ci="${ci}" data-ii="${ii}" aria-label="למעלה">↑</button><button class="ab del" data-act="idel" data-ci="${ci}" data-ii="${ii}">מחיקה</button></div></div>`}).join('')}
   <button class="ab add" data-act="iadd" data-ci="${ci}">+ הוספת מנה</button></div>`).join('')+`<button class="ab add" data-act="cadd">+ הוספת קטגוריה</button>`;
  }
@@ -661,7 +662,7 @@ $('#atabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b
 $('#abody').addEventListener('input',e=>{const p=e.target.dataset.p;if(p){setPath(p,e.target.value);markDirty()}});
 $('#abody').addEventListener('change',async e=>{
  const el=e.target;
- if(el.dataset.act=='alg'){const it=CAT[+el.dataset.ci].items[+el.dataset.ii];const cur=new Set((it[11]||'').split(/,\s*/).filter(Boolean));el.checked?cur.add(el.value):cur.delete(el.value);it[11]=ALG.map(a=>a[0]).filter(a=>cur.has(a)).join(', ');markDirty();return}
+ if(el.dataset.act=='alg'){const it=CAT[+el.dataset.ci].items[+el.dataset.ii];const cur=new Set((it[11]||'').split(/,\s*/).filter(Boolean));el.checked?cur.add(el.value):cur.delete(el.value);if(el.checked&&el.value=='גלוטן')cur.delete('ללא גלוטן');if(el.checked&&el.value=='ללא גלוטן')cur.delete('גלוטן');it[11]=ALG.map(a=>a[0]).filter(a=>cur.has(a)).join(', ');markDirty();aRender();return}
  if(el.dataset.act=='hide'){CAT[+el.dataset.ci].items[+el.dataset.ii][10]=el.checked?'כן':'';markDirty();aRender();return}
  if(el.dataset.up&&el.files[0]){$('#astat').textContent='מעלה תמונה…';
   try{const r=await api({action:'upload',name:el.files[0].name,mime:'image/jpeg',data:await resize(el.files[0])});
