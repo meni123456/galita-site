@@ -178,8 +178,22 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
 .sbars{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:10px}.sbars i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px;opacity:.85}
 .srow{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:6px}.srow span{flex:0 0 96px}.srow i{height:10px;background:var(--acc);border-radius:5px;opacity:.8}.srow b{font-weight:500;color:var(--soft);font-size:13px}
 
+/* menu styled like the printed 2026 bar menu */
+#v-menu .cat{background:none;box-shadow:none;border-radius:0;padding:6px 2px 14px;margin:0 0 14px;border-bottom:2px solid var(--acc)}
+#v-menu .cat h3{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:800;color:var(--ink);margin:4px 0 8px}
+#v-menu .ci{width:34px;height:34px;flex:none;color:var(--ink)}
+#v-menu .it{display:block;padding:9px 0;border:0}
+#v-menu .ir{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+#v-menu .it b{font-weight:500;font-size:17px}
+#v-menu .it .pr{color:var(--ink);font-weight:500;font-size:16px;direction:ltr}
+#v-menu .it small{font-size:14px}
+#v-menu .mph{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:6px 0 10px;background:var(--line)}
+#v-menu .it.hasph{padding-top:12px}
+#v-menu .chips{border-bottom:1px solid var(--line)}
+#v-menu .note{margin-top:6px}
+
 /* warm palette */
-:root{--acc:light-dark(#b4532f,#f19a74)!important;--accbg:light-dark(#f9e4d8,#3b2218)!important;--mint:light-dark(#f4e6d4,#2e2318)!important}
+:root{--acc:light-dark(#984b56,#e7a3ad)!important;--accbg:light-dark(#f6e4e5,#3b2024)!important;--mint:light-dark(#f4e6d4,#2e2318)!important;--bg:light-dark(#fff9f2,#1a110c);--ink:light-dark(#231f20,#f5e9df);--cocoa:light-dark(#231f20,#e9cdb8)}
 .grid .tile[data-k="kosher"] .ic{background:light-dark(#e3f1e8,#1d2e24)!important}
 .tile[data-i="0"] .ic{background:light-dark(#f6e0d2,#3b2218)!important}
 .tile[data-i="5"] .ic{background:light-dark(#fff1d6,#3a2e14)!important}
@@ -543,11 +557,23 @@ function pinDialog(){
   store.set('stamps',full?0:n+1);renderLoyal();closeDlg();toast(full?'✓':t('stamped'))};
 }
 
+/* category line icons, like the printed menu */
+const CIC={
+ 'גלידה':'<path d="M8 10a4 4 0 0 1 8 0"/><path d="M6.5 10h11l-5.5 11z"/><path d="M9 13l5 5M12 12l3 3"/>',
+ 'משקאות חמים':'<path d="M4 10h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/><path d="M3 21h16"/>',
+ 'מבצעים מתוקים':'<path d="M5 13h9v3a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M14 14h1.5a2 2 0 0 1 0 4H14"/><path d="M15 4l5 3-3 5-5-3z"/><circle cx="17" cy="8" r="1"/>',
+ 'וופליתא מתוק':'<circle cx="12" cy="12" r="8.5"/><path d="M7 7l10 10M7 17L17 7M4 12h16M12 4v16"/>',
+ 'משקאות קרים':'<path d="M6 7h12l-1.5 14h-9z"/><path d="M13 7l2-5h3"/><path d="M7 11h10"/>',
+ 'משקאות מיוחדים':'<path d="M5 9h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M10.5 16s-3-1.8-3-3.6a1.5 1.5 0 0 1 3-.4 1.5 1.5 0 0 1 3 .4c0 1.8-3 3.6-3 3.6z"/>',
+ 'שתייה קלה':'<path d="M10 2h4v4l2 3v12H8V9l2-3z"/><path d="M8 13h8"/>'
+};
+CIC['וופליתא מלוח']=CIC['וופליתא מתוק'];
+const CI=n=>`<svg class="ci" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CIC[n]||'<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M5 9h14M5 14h14M12 4v16"/>'}</svg>`;
 /* menu */
 function renderMenu(){
  const k=li();
  $('#chips').innerHTML=M.map((c,i)=>`<button data-c="${i}">${esc(c[0][k]||c[0][1]||c[0][0])}</button>`).join('');
- $('#menu').innerHTML=M.map((c,i)=>`<div class="cat" id="c${i}"><h3>${esc(c[0][k]||c[0][1]||c[0][0])}</h3>${c[1].map(it=>{const d=Array.isArray(it[5])?it[5]:it[5]?D[it[5]]:null;const dd=d&&(d[k]||d[1]||d[0]);const al=(it[6]||[]);const ss=[it[0],it[1],it[2],it[3],...(d?d:[])].join(' ').toLowerCase();return `<div class="it" data-s="${esc(ss)}" data-a="${esc(al.join('|'))}"><div><b>${esc(it[k]||it[1]||it[0])}</b>${dd?`<small>${esc(dd)}</small>`:''}${al.length?`<div class="alg">${al.map(a=>`<span class="${a=='ללא גלוטן'?'gf':''}">${esc(algT(a,k))}</span>`).join('')}</div>`:''}</div><span class="pr">${it[4]!==''&&it[4]!=null?'₪'+esc(it[4]):''}</span></div>`}).join('')}</div>`).join('')+(M.some(c=>c[1].some(it=>(it[6]||[]).length))?`<p class="note">${esc(t('algNote'))}</p>`:'')+`<div class="mempty" id="mempty" hidden><p>${esc(t('noRes'))}</p><button id="mclr">${esc(t('clear'))}</button></div>`;
+ $('#menu').innerHTML=M.map((c,i)=>{let last='';return `<section class="cat" id="c${i}"><h3>${CI(c[0][0])}<span>${esc(c[0][k]||c[0][1]||c[0][0])}</span></h3>${c[1].map(it=>{const d=Array.isArray(it[5])?it[5]:it[5]?D[it[5]]:null;const dd=d&&(d[k]||d[1]||d[0]);const al=(it[6]||[]);const im=it[7]||'';const ph=im&&im!=last?`<img class="mph" src="${esc(im)}" alt="${esc(it[k]||it[1]||it[0])}" loading="lazy">`:'';if(im)last=im;const ss=[it[0],it[1],it[2],it[3],...(d?d:[])].join(' ').toLowerCase();return `<div class="it${ph?' hasph':''}" data-s="${esc(ss)}" data-a="${esc(al.join('|'))}">${ph}<div class="ir"><div><b>${esc(it[k]||it[1]||it[0])}</b>${dd?`<small>${esc(dd)}</small>`:''}${al.length?`<div class="alg">${al.map(a=>`<span class="${a=='ללא גלוטן'?'gf':''}">${esc(algT(a,k))}</span>`).join('')}</div>`:''}</div><span class="pr">${it[4]!==''&&it[4]!=null?'₪ '+esc(it[4]):''}</span></div></div>`}).join('')}</section>`}).join('')+(M.some(c=>c[1].some(it=>(it[6]||[]).length))?`<p class="note">${esc(t('algNote'))}</p>`:'')+`<div class="mempty" id="mempty" hidden><p>${esc(t('noRes'))}</p><button id="mclr">${esc(t('clear'))}</button></div>`;
  renderFilters();applyFilter();
 }
 
@@ -743,7 +769,7 @@ function applySheet(S){
  (S.menu||[]).slice(1).forEach(r=>{const c=(r[0]||'').trim(),n=(r[1]||'').trim();if(!c||!n||/^כן/.test((r[10]||'').trim()))return;
   if(!(c in idx)){idx[c]=menu.length;menu.push([cat[c]||[c,'','',''],[]])}
   const pr=(r[2]||'').toString().replace(/[^\d.]/g,'');
-  menu[idx[c]][1].push([n,r[4]||'',r[6]||'',r[8]||'',pr,[r[3]||'',r[5]||'',r[7]||'',r[9]||''],(r[11]||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean)])});
+  menu[idx[c]][1].push([n,r[4]||'',r[6]||'',r[8]||'',pr,[r[3]||'',r[5]||'',r[7]||'',r[9]||''],(r[11]||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean),driveImg(String(r[12]||''))])});
  if(menu.length){M.length=0;menu.forEach(x=>M.push(x))}
  const map={name:'name',tag:'tag',treasureIntro:'treasI',treasureWin:'winS',loyaltyGift:'full',footer:'foot'},para={story:'storyP',workshops:'workP',kosher:'kosherP'};
  const set={wifiName:'ssid',wifiPassword:'wifiPass',bookingLink:'bookUrl',reviewLink:'reviewUrl',phone:'phone',kosherImage:'kosherImg',hoursWeek:'hWeek',hoursFri:'hFri',hoursSat:'hSat',lastWorkshopWeek:'lwWeek',lastWorkshopFri:'lwFri',hoursAugust:'hAug',lastWorkshopAugust:'lwAug',workshopTimes:'wsTimes',workshopsSunWed:'wsSunWed',workshopsThu:'wsThu',workshopsFri:'wsFri'};
@@ -789,12 +815,12 @@ function fromSheet(d){
  CAT=[];const idx={};
  (A.menu||[]).slice(1).forEach(r=>{const c=(r[0]||'').trim();if(!c&&!(r[1]||'').trim())return;
   if(!(c in idx)){idx[c]=CAT.length;const cr=cat[c]||[c,'','',''];CAT.push({n:[c,cr[1]||'',cr[2]||'',cr[3]||''],items:[]})}
-  const a=r.slice(0,12);while(a.length<12)a.push('');CAT[idx[c]].items.push(a)});
+  const a=r.slice(0,13);while(a.length<13)a.push('');CAT[idx[c]].items.push(a)});
  Object.keys(cat).forEach(c=>{if(!(c in idx)){idx[c]=CAT.length;CAT.push({n:cat[c].slice(0,4),items:[]})}});
  ['tx','sl','rd'].forEach(k=>{A[k]=(A[k]||[]).map(r=>r.slice())});
 }
 function toSheet(){
- const menu=[A.menu&&A.menu[0]||['קטגוריה','שם','מחיר','תיאור','שם באנגלית','תיאור באנגלית','שם ברוסית','תיאור ברוסית','שם בערבית','תיאור בערבית','להסתיר? (כן)','אלרגנים']];
+ const menu=[A.menu&&A.menu[0]||['קטגוריה','שם','מחיר','תיאור','שם באנגלית','תיאור באנגלית','שם ברוסית','תיאור ברוסית','שם בערבית','תיאור בערבית','להסתיר? (כן)','אלרגנים','תמונה']];
  const cats=[A.cats&&A.cats[0]||['קטגוריה','אנגלית','רוסית','ערבית']];
  CAT.forEach(c=>{const nm=c.n[0].trim();if(!nm)return;cats.push(c.n.slice());c.items.forEach(it=>{if(!(it[1]||'').trim())return;const r=it.slice();r[0]=nm;menu.push(r)})});
  A.rd.slice(1).forEach((r,i)=>r[0]=String(i+1));
@@ -814,6 +840,7 @@ function aRender(){
    <div class="arow">${inp(`i.${ci}.${ii}.1`,it[1],'ain','שם המנה')}<input class="ain pr" inputmode="decimal" data-p="i.${ci}.${ii}.2" value="${esc(it[2]||'')}" placeholder="מחיר ₪"></div>
    ${inp(`i.${ci}.${ii}.3`,it[3],'ain','תיאור (לא חובה)')}
    ${tr([[4,5],[6,7],[8,9]].map(([a,b],j)=>`<div class="alab">${LN[j+1]}</div>${inp(`i.${ci}.${ii}.${a}`,it[a],'ain','שם')}${inp(`i.${ci}.${ii}.${b}`,it[b],'ain','תיאור')}`).join(''))}
+   ${https(it[12]||'')?`<img class="aimg" src="${esc(driveImg(it[12]))}" alt="">`:''}<div class="arow"><label class="ab" style="flex:1;display:grid;place-items:center">${https(it[12]||'')?'החלפת תמונה':'+ תמונה למנה'}<input type="file" accept="image/*" hidden data-up="i.${ci}.${ii}.12"></label>${https(it[12]||'')?`<button class="ab del" data-act="iimgclr" data-ci="${ci}" data-ii="${ii}">הסרת תמונה</button>`:''}</div>
    <div class="alab">אלרגנים וסימונים</div><div class="algc">${ALG.map(a=>`<label class="chk"><input type="checkbox" data-act="alg" data-ci="${ci}" data-ii="${ii}" value="${a[0]}" ${(it[11]||'').split(/,\s*/).includes(a[0])?'checked':''}>${a[0]}</label>`).join('')}</div>
    <div class="arow"><label class="chk"><input type="checkbox" data-act="hide" data-ci="${ci}" data-ii="${ii}" ${off?'checked':''}>מוסתר מהתפריט</label><span style="flex:1"></span><button class="ab" data-act="iup" data-ci="${ci}" data-ii="${ii}" aria-label="למעלה">↑</button><button class="ab del" data-act="idel" data-ci="${ci}" data-ii="${ii}">מחיקה</button></div></div>`}).join('')}
   <button class="ab add" data-act="iadd" data-ci="${ci}">+ הוספת מנה</button></div>`).join('')+`<button class="ab add" data-act="cadd">+ הוספת קטגוריה</button>`;
@@ -901,10 +928,11 @@ $('#abody').addEventListener('change',async e=>{
 $('#abody').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;
  const ci=+b.dataset.ci,ii=+b.dataset.ii,i=+b.dataset.i,act=b.dataset.act;
  if(/del$/.test(act)&&!confirmDel(b))return;
- if(act=='iadd')CAT[ci].items.push(['','','','','','','','','','','','']);
+ if(act=='iadd')CAT[ci].items.push(['','','','','','','','','','','','','']);
  if(act=='idel')CAT[ci].items.splice(ii,1);
  if(act=='iup')swap(CAT[ci].items,ii);
- if(act=='cadd')CAT.push({n:['','','',''],items:[['','','','','','','','','','','','']]});
+ if(act=='cadd')CAT.push({n:['','','',''],items:[['','','','','','','','','','','','','']]});
+ if(act=='iimgclr')CAT[ci].items[ii][12]='';
  if(act=='cdel')CAT.splice(ci,1);
  if(act=='cup')swap(CAT,ci);
  if(act=='sadd')A.sl.push(['','','','','']);
