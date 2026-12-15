@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>גליתא חוות השוקולד</title>
-<meta name="claude:search" content="A mobile guest page for a chocolate farm café that visitors open by scanning a QR code at the farm. It shows the menu with prices, free Wi-Fi details, the farm's story, chocolate workshops, a kosher certificate, a Google review link, a loyalty stamp card and a treasure-map riddle game. Warm cocoa and raspberry colours with rounded white cards, in Hebrew, English, Russian and Arabic.">
+<meta name="claude:search" content="A mobile guest page for a chocolate farm café that visitors open by scanning a QR code at the farm. It shows the menu with prices, the farm's story, chocolate workshops, a kosher certificate, a Google review link, a loyalty stamp card and a treasure-map riddle game. Warm cocoa and raspberry colours with rounded white cards, in Hebrew, English, Russian and Arabic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -43,6 +43,7 @@ header p{margin:2px 0 0;color:var(--soft);font-size:14px}
 .tile{background:var(--card);border:0;border-radius:22px;padding:18px 12px;text-align:center;box-shadow:0 2px 14px #4a2a1a0d;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:132px;justify-content:center}
 .tile .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:6px}
 .tile strong{font-size:17px}.tile small{color:var(--soft);font-size:13px}
+.tile.odd{grid-column:1/-1;min-height:0;flex-direction:row;flex-wrap:wrap;column-gap:14px;justify-content:center}.tile.odd .ic{margin:0}.tile.odd small{flex-basis:100%}
 .tile.wide{grid-column:1/-1;flex-direction:row;text-align:start;min-height:0;background:var(--mint);gap:14px;justify-content:flex-start}
 .card{background:var(--card);border-radius:22px;padding:20px;box-shadow:0 2px 14px #4a2a1a0d;margin-top:14px}
 .card h2{margin:0;font-size:20px}.card .sub{color:var(--soft);font-size:14px;margin:2px 0 12px}
@@ -177,9 +178,10 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
 /* warm palette */
 :root{--acc:light-dark(#b4532f,#f19a74)!important;--accbg:light-dark(#f9e4d8,#3b2218)!important;--mint:light-dark(#f4e6d4,#2e2318)!important}
 .tile[data-i="0"] .ic{background:light-dark(#f6e0d2,#3b2218)!important}
-.tile[data-i="3"] .ic{background:light-dark(#f4e6d4,#33261b)!important}
-.tile[data-i="4"] .ic{background:light-dark(#efe6d6,#2f281c)!important}
-.tile[data-i="5"] .ic{background:light-dark(#f9e4d8,#3b2218)!important}
+.tile[data-i="1"] .ic{background:light-dark(#fff6d1,#3a2e14)!important}
+.tile[data-i="2"] .ic{background:light-dark(#f4e6d4,#33261b)!important}
+.tile[data-i="3"] .ic{background:light-dark(#efe6d6,#2f281c)!important}
+.tile[data-i="4"] .ic{background:light-dark(#f9e4d8,#3b2218)!important}
 .tile[data-i="c"]{background:light-dark(#f4e6d4,#2e2318)!important}
 .tile[data-i="c"] .ic{background:#b4532f!important}
 </style>
@@ -475,7 +477,6 @@ function renderContact(){$('#contactList').innerHTML=CFG.contact.map(([n,v])=>{c
 function renderSocial(){$('#socialList').innerHTML=CFG.social.map(([n,u])=>{const [bg,ic]=SOC(u);return `<a class="soc" href="${esc(u)}" target="_blank" rel="noopener"><span class="si" style="background:${bg}">${ic}</span><span>${esc(n)}<small>${esc(u.replace(/^https:\/\/(www\.)?/,'').replace(/\/$/,''))}</small></span></a>`}).join('')}
 const TILES=[
  ['menu','menu','menuS','#ece6ff',()=>go('menu')],
- ['wifi','Wi-Fi','wifiS','#fff1d6',()=>go('wifi')],
  ['star','review','reviewS','#fff6d1',()=>{hit('review');window.open(CFG.reviewUrl,'_blank','noopener')}],
  ['story','story','storyS','#f8ead9',()=>go('story')],
  ['kosher','kosher','kosherS','#dff5ea',()=>go('kosher')],
@@ -506,7 +507,7 @@ function renderHome(){
  $('#car').innerHTML=SL.map((s,i)=>`<div class="slide">${SIMG[i]?`<img src="${esc(SIMG[i])}" alt="" loading="lazy">`:s}<b>${esc((t('slides')||[])[i]||'')}</b></div>`).join('');
  {const ph=SIMG.some(Boolean);$('#cp').hidden=ph;$('#cn').hidden=ph}
  $('#dots').innerHTML=SL.map((_,i)=>`<i class="${i==slide?'on':''}"></i>`).join('');
- $('#tiles').innerHTML=TILES.map((x,i)=>`<button class="tile" data-i="${i}"><span class="ic" style="background:${x[3]}">${I[x[0]]}</span><strong>${esc(x[1]=='Wi-Fi'?'Wi-Fi':t(x[1]))}</strong><small>${esc(t(x[2]))}</small></button>`).join('')+
+ $('#tiles').innerHTML=TILES.map((x,i)=>`<button class="tile${TILES.length%2&&i==TILES.length-1?' odd':''}" data-i="${i}"><span class="ic" style="background:${x[3]}">${I[x[0]]}</span><strong>${esc(x[1]=='Wi-Fi'?'Wi-Fi':t(x[1]))}</strong><small>${esc(t(x[2]))}</small></button>`).join('')+
   `<button class="tile wide" data-i="w"><span class="ic" style="background:#fff;margin:0;font-size:26px">🧩</span><span><strong style="display:block">${esc(t('games'))}</strong><small>${esc(t('gamesS'))}</small></span></button>`+
   (CFG.social.length?`<button class="tile wide" data-i="s" style="background:var(--accbg)"><span class="ic" style="background:${SOC(CFG.social[0][1])[0]};margin:0">${SOC(CFG.social[0][1])[1]}</span><span><strong style="display:block">${esc(t('social'))}</strong><small>${esc(t('socialS'))}</small></span></button>`:'')+
   '';
