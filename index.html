@@ -34,6 +34,7 @@ header p{margin:2px 0 0;color:var(--soft);font-size:14px}
 .slide b{position:relative;margin:16px 20px;color:#fff;font-size:22px;font-weight:800;text-shadow:0 2px 10px #0006}
 .cw{position:relative;margin-bottom:16px}
 .cnav{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:0;background:#fffc;color:#4a2a1a;font-size:20px;display:grid;place-items:center}
+.cnav[hidden]{display:none}
 .cnav.p{left:10px}.cnav.n{right:10px}
 .dots{position:absolute;bottom:12px;inset-inline-end:20px;display:flex;gap:5px}
 .dots i{width:7px;height:7px;border-radius:9px;background:#fff8}.dots i.on{width:20px;background:#fff}
@@ -424,6 +425,7 @@ const SL=[
 let slide=0;
 function renderHome(){
  $('#car').innerHTML=SL.map((s,i)=>`<div class="slide">${SIMG[i]?`<img src="${esc(SIMG[i])}" alt="" loading="lazy">`:s}<b>${esc((t('slides')||[])[i]||'')}</b></div>`).join('');
+ {const ph=SIMG.some(Boolean);$('#cp').hidden=ph;$('#cn').hidden=ph}
  $('#dots').innerHTML=SL.map((_,i)=>`<i class="${i==slide?'on':''}"></i>`).join('');
  $('#tiles').innerHTML=TILES.map((x,i)=>`<button class="tile" data-i="${i}"><span class="ic" style="background:${x[3]}">${I[x[0]]}</span><strong>${esc(x[1]=='Wi-Fi'?'Wi-Fi':t(x[1]))}</strong><small>${esc(t(x[2]))}</small></button>`).join('')+
   `<button class="tile wide" data-i="w"><span class="ic" style="background:#fff;margin:0">${I.map}</span><span><strong style="display:block">${esc(t('treas'))}</strong><small>${esc(t('treasS'))}</small></span></button>`+
