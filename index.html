@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>גליתא חוות השוקולד</title>
-<meta name="claude:search" content="A mobile guest page for a chocolate farm café that visitors open by scanning a QR code on their table. It shows the menu with prices, free Wi-Fi details, the farm's story, chocolate workshops, a kosher certificate, a Google review link, a loyalty stamp card and a treasure-map riddle game. Warm cocoa and raspberry colours with rounded white cards, in Hebrew, English, Russian and Arabic.">
+<meta name="claude:search" content="A mobile guest page for a chocolate farm café that visitors open by scanning a QR code at the farm. It shows the menu with prices, free Wi-Fi details, the farm's story, chocolate workshops, a kosher certificate, a Google review link, a loyalty stamp card and a treasure-map riddle game. Warm cocoa and raspberry colours with rounded white cards, in Hebrew, English, Russian and Arabic.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -139,6 +139,39 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
+/* today strip */
+.today{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);border-radius:18px;padding:12px 16px;margin:0 0 14px;box-shadow:0 2px 14px #4a2a1a0d;text-align:start}
+.today .dot{width:10px;height:10px;border-radius:50%;flex:none;background:#9e8f85}.today .dot.on{background:#2e9d5b;box-shadow:0 0 0 4px #2e9d5b26}
+.today b{display:block;font-size:15px;font-weight:700}.today small{display:block;color:var(--soft);font-size:13px;margin-top:1px}
+.today .go{margin-inline-start:auto;color:var(--acc);font-size:20px;line-height:1}[dir=ltr] .today .go{transform:scaleX(-1)}
+/* menu search */
+.msr{display:flex;gap:8px;margin-bottom:8px}
+.msr input{flex:1;font:inherit;font-size:16px;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.msr button{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--cocoa);display:grid;place-items:center}
+.msr button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.msr button i{position:absolute;top:-3px;inset-inline-end:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:var(--on);font:700 11px/18px Rubik,sans-serif;font-style:normal}
+.fch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.fch button{border:1.5px solid var(--line);background:var(--card);border-radius:99px;min-height:36px;padding:0 12px;font-size:14px}
+.fch button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:700}
+.mempty{text-align:center;color:var(--soft);padding:24px 12px}.mempty button{border:0;background:none;color:var(--acc);font-weight:700;text-decoration:underline}
+/* games */
+.glist{display:grid;gap:12px}
+.gcard{display:flex;align-items:center;gap:14px;width:100%;border:0;background:var(--card);border-radius:22px;padding:16px;box-shadow:0 2px 14px #4a2a1a0d;text-align:start}
+.gcard .ge{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:30px;flex:none}
+.gcard strong{display:block;font-size:17px}.gcard small{color:var(--soft);font-size:13px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mc{aspect-ratio:3/4;border:0;border-radius:14px;background:var(--acc);color:transparent;font-size:clamp(26px,9vw,40px);display:grid;place-items:center;transition:transform .25s,background .25s}
+.mc.up,.mc.ok{background:var(--card);color:inherit;box-shadow:inset 0 0 0 2px var(--line);transform:rotateY(180deg)}
+.mc.ok{box-shadow:inset 0 0 0 2px #2e9d5b;opacity:.8}
+.mc span{transform:rotateY(180deg)}
+.qopt{display:block;width:100%;margin-top:10px;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;min-height:50px;padding:10px 14px;font-size:16px;text-align:start}
+.qopt.ok{border-color:#2e9d5b;background:light-dark(#dcf3e6,#173426)}.qopt.no{border-color:#b0283f;background:light-dark(#fde3e6,#3a1a1f)}
+.qq{font-size:19px;font-weight:700;margin:6px 0 4px}
+/* stats */
+.sk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sk div{background:var(--bg);border-radius:14px;padding:10px;text-align:center}.sk b{display:block;font-size:24px;color:var(--acc)}.sk span{font-size:12px;color:var(--soft)}
+.sbars{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:10px}.sbars i{flex:1;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px;opacity:.85}
+.srow{display:flex;align-items:center;gap:8px;font-size:14px;margin-top:6px}.srow span{flex:0 0 96px}.srow i{height:10px;background:var(--acc);border-radius:5px;opacity:.8}.srow b{font-weight:500;color:var(--soft);font-size:13px}
+
 /* warm palette */
 :root{--acc:light-dark(#b4532f,#f19a74)!important;--accbg:light-dark(#f9e4d8,#3b2218)!important;--mint:light-dark(#f4e6d4,#2e2318)!important}
 .tile[data-i="0"] .ic{background:light-dark(#f6e0d2,#3b2218)!important}
@@ -156,7 +189,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
   <header>
     <div class="logo"><svg width="30" height="30" viewBox="0 0 30 30"><rect x="5" y="6" width="20" height="18" rx="3" fill="#c2185b"/><path d="M5 12h20M5 18h20M12 6v18M18 6v18" stroke="#8e0f42" stroke-width="1.6"/><path d="M20 6l5 0 0 5z" fill="#fbf3ec"/></svg></div>
     <div><h1 data-t="name">גליתא חוות השוקולד</h1><p data-t="tag">חוות שוקולד · סדנאות ופינוקים</p></div>
-    <div class="hd"><span class="table" id="tbl" hidden></span><button class="theme" id="theme"></button></div>
+    <div class="hd"><button class="theme" id="theme"></button></div>
   </header>
   <div class="langs" role="group" aria-label="Language">
     <button data-l="he">עברית</button><button data-l="en">English</button><button data-l="ru">Русский</button><button data-l="ar">العربية</button>
@@ -166,6 +199,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
     <button class="cnav p" id="cp" aria-label="Left">‹</button><button class="cnav n" id="cn" aria-label="Right">›</button>
     <div class="dots" id="dots"></div>
   </div>
+  <button class="today" id="today" hidden></button>
   <div class="grid" id="tiles"></div>
   <div class="card" id="loyal">
     <div class="row"><div><h2 data-t="loyT">כרטיס נאמנות</h2><div class="sub" data-t="loyS">צברו חותמות וקבלו הטבה</div></div><span class="pill" id="lcount">0 / 8</span></div>
@@ -178,6 +212,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
 
 <section id="v-menu" hidden>
   <div class="top"><div><h2 data-t="menu">התפריט</h2><p data-t="name">גליתא חוות השוקולד</p></div><button class="back" data-t="back">חזרה</button></div>
+  <div class="msr"><input id="q" type="search" autocomplete="off" enterkeyhint="search"><button id="flt" aria-pressed="false" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></button></div>
+  <div class="fch" id="fch" hidden></div>
   <div class="chips" id="chips"></div>
   <div id="menu"></div>
 </section>
@@ -215,8 +251,23 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
   <div class="card txt" id="kosherTxt"></div>
 </section>
 
+<section id="v-games" hidden>
+  <div class="top"><div><h2 data-t="games">משחקים לילדים</h2><p data-t="gamesS"></p></div><button class="back" data-t="back">חזרה</button></div>
+  <div class="glist" id="glist"></div>
+</section>
+
+<section id="v-memory" hidden>
+  <div class="top"><div><h2 data-t="mem">משחק הזיכרון</h2><p id="mmoves"></p></div><button class="back" data-t="back" data-back="games">חזרה</button></div>
+  <div class="card" style="padding:14px"><p style="margin:0" data-t="memI"></p><div class="mgrid" id="mgrid"></div><button class="link" id="mnew" data-t="again">משחק חדש</button></div>
+</section>
+
+<section id="v-trivia" hidden>
+  <div class="top"><div><h2 data-t="triv">חידון שוקולד</h2><p id="qprog"></p></div><button class="back" data-t="back" data-back="games">חזרה</button></div>
+  <div class="card" id="qbox"></div>
+</section>
+
 <section id="v-treasure" hidden>
-  <div class="top"><span></span><button class="back" data-t="back">חזרה</button></div>
+  <div class="top"><span></span><button class="back" data-t="back" data-back="games">חזרה</button></div>
   <div class="paper" id="paper">
     <div class="phead">
       <svg class="pot" viewBox="0 0 120 110" aria-hidden="true"><rect x="52" y="0" width="9" height="58" rx="4" fill="#e9707f" transform="rotate(-18 56 30)"/><rect x="42" y="38" width="24" height="30" rx="5" fill="#e9707f" transform="rotate(-18 54 52)"/><path d="M8 58h96v34a12 12 0 0 1-12 12H20A12 12 0 0 1 8 92z" fill="#a9cde6"/><rect x="2" y="54" width="108" height="10" rx="5" fill="#8fbcdc"/><path d="M10 62h92v6q-6 0-6 10t-6 0-6 18-6 0-8-8-6 4-8-12-6 8-6-16-8 2-6 10-6-6-6 4-4-16-4 0z" fill="#7a3f22"/><path d="M110 70q8 0 8 8" stroke="#8fbcdc" stroke-width="5" fill="none"/></svg>
@@ -249,7 +300,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
     <button class="btn">כניסה</button>
   </form>
   <div id="apanel" hidden>
-    <div class="chips" id="atabs"><button data-at="menu">תפריט ומחירים</button><button data-at="tx">טקסטים והגדרות</button><button data-at="sl">תמונות</button><button data-at="rd">חידות</button><button data-at="so">רשתות חברתיות</button><button data-at="co">שירות לקוחות</button></div>
+    <div class="chips" id="atabs"><button data-at="menu">תפריט ומחירים</button><button data-at="tx">טקסטים והגדרות</button><button data-at="sl">תמונות</button><button data-at="rd">חידות</button><button data-at="so">רשתות חברתיות</button><button data-at="co">שירות לקוחות</button><button data-at="st">סטטיסטיקות</button></div>
     <div id="abody"></div>
     <div class="asave"><span id="astat"></span><button class="btn" id="asaveBtn" style="margin:0">שמירה</button></div>
   </div>
@@ -359,6 +410,24 @@ const R=[
 ];
 
 const L=['he','en','ru','ar'];
+Object.assign(T.he,{games:'משחקים לילדים',gamesS:'כיף בזמן שמחכים לסדנה',mem:'משחק הזיכרון',memS:'מצאו את כל הזוגות',memI:'הפכו שני קלפים בכל תור ומצאו את כל הזוגות המתוקים.',moves:n=>`${n} מהלכים`,memWin:n=>`כל הכבוד! מצאתם את כל הזוגות ב־${n} מהלכים`,again:'משחק חדש',triv:'חידון שוקולד',trivS:'כמה אתם יודעים על שוקולד?',qn:(a,b)=>`שאלה ${a} מתוך ${b}`,next:'לשאלה הבאה',qend:(a,b)=>`ענית נכון על ${a} מתוך ${b} שאלות!`,qGood:'נכון!',qBad:'לא נכון, התשובה הנכונה מסומנת',treasG:'8 חידות על החיות שבחווה',
+ search:'חיפוש בתפריט',filter:'סינון',noRes:'לא נמצאו מנות',clear:'ניקוי החיפוש',without:'בלי',
+ openNow:'פתוח עכשיו',until:h=>`עד ${h}`,closedNow:'סגור עכשיו',opensToday:h=>`נפתח היום ב־${h}`,opensOn:(d,h)=>`נפתח ${d} ב־${h}`,tomorrow:'מחר',days:['ביום ראשון','ביום שני','ביום שלישי','ביום רביעי','ביום חמישי','ביום שישי','בשבת'],
+ nextWs:h=>`הסדנה הבאה ב־${h}`,lastWs:h=>`כניסה אחרונה לסדנה ב־${h}`,wsDone:'הסדנאות של היום הסתיימו',todayH:h=>`שעות היום: ${h}`});
+Object.assign(T.en,{games:'Kids’ games',gamesS:'Fun while you wait for the workshop',mem:'Memory game',memS:'Find all the pairs',memI:'Flip two cards each turn and find all the sweet pairs.',moves:n=>`${n} moves`,memWin:n=>`Well done! You found all the pairs in ${n} moves`,again:'New game',triv:'Chocolate quiz',trivS:'How much do you know about chocolate?',qn:(a,b)=>`Question ${a} of ${b}`,next:'Next question',qend:(a,b)=>`You got ${a} out of ${b} right!`,qGood:'Correct!',qBad:'Not quite, the right answer is marked',treasG:'8 riddles about the farm animals',
+ search:'Search the menu',filter:'Filter',noRes:'No dishes found',clear:'Clear search',without:'No',
+ openNow:'Open now',until:h=>`until ${h}`,closedNow:'Closed now',opensToday:h=>`Opens today at ${h}`,opensOn:(d,h)=>`Opens ${d} at ${h}`,tomorrow:'tomorrow',days:['on Sunday','on Monday','on Tuesday','on Wednesday','on Thursday','on Friday','on Saturday'],
+ nextWs:h=>`Next workshop at ${h}`,lastWs:h=>`Last workshop entry at ${h}`,wsDone:'Today’s workshops are over',todayH:h=>`Today: ${h}`});
+Object.assign(T.ru,{games:'Игры для детей',gamesS:'Весело, пока ждём мастер-класс',mem:'Игра на память',memS:'Найдите все пары',memI:'Переворачивайте по две карточки и найдите все сладкие пары.',moves:n=>`Ходов: ${n}`,memWin:n=>`Молодцы! Все пары найдены за ${n} ходов`,again:'Новая игра',triv:'Шоколадная викторина',trivS:'Что вы знаете о шоколаде?',qn:(a,b)=>`Вопрос ${a} из ${b}`,next:'Следующий вопрос',qend:(a,b)=>`Правильных ответов: ${a} из ${b}!`,qGood:'Верно!',qBad:'Не совсем, правильный ответ отмечен',treasG:'8 загадок о животных фермы',
+ search:'Поиск по меню',filter:'Фильтр',noRes:'Ничего не найдено',clear:'Сбросить поиск',without:'Без:',
+ openNow:'Сейчас открыто',until:h=>`до ${h}`,closedNow:'Сейчас закрыто',opensToday:h=>`Откроется сегодня в ${h}`,opensOn:(d,h)=>`Откроется ${d} в ${h}`,tomorrow:'завтра',days:['в воскресенье','в понедельник','во вторник','в среду','в четверг','в пятницу','в субботу'],
+ nextWs:h=>`Следующий мастер-класс в ${h}`,lastWs:h=>`Последний вход на мастер-класс в ${h}`,wsDone:'Мастер-классы на сегодня закончились',todayH:h=>`Сегодня: ${h}`});
+Object.assign(T.ar,{games:'ألعاب للأطفال',gamesS:'متعة أثناء انتظار الورشة',mem:'لعبة الذاكرة',memS:'جدوا كل الأزواج',memI:'اقلبوا بطاقتين في كل دور وجدوا كل الأزواج الحلوة.',moves:n=>`${n} حركات`,memWin:n=>`أحسنتم! وجدتم كل الأزواج في ${n} حركات`,again:'لعبة جديدة',triv:'مسابقة الشوكولاتة',trivS:'ماذا تعرفون عن الشوكولاتة؟',qn:(a,b)=>`سؤال ${a} من ${b}`,next:'السؤال التالي',qend:(a,b)=>`أجبتم بشكل صحيح على ${a} من ${b}!`,qGood:'صحيح!',qBad:'ليس تمامًا، الإجابة الصحيحة معلّمة',treasG:'8 ألغاز عن حيوانات المزرعة',
+ search:'البحث في القائمة',filter:'تصفية',noRes:'لم يتم العثور على أطباق',clear:'مسح البحث',without:'بدون',
+ openNow:'مفتوح الآن',until:h=>`حتى ${h}`,closedNow:'مغلق الآن',opensToday:h=>`يفتح اليوم الساعة ${h}`,opensOn:(d,h)=>`يفتح ${d} الساعة ${h}`,tomorrow:'غدًا',days:['يوم الأحد','يوم الإثنين','يوم الثلاثاء','يوم الأربعاء','يوم الخميس','يوم الجمعة','يوم السبت'],
+ nextWs:h=>`الورشة القادمة الساعة ${h}`,lastWs:h=>`آخر دخول للورشة الساعة ${h}`,wsDone:'انتهت ورشات اليوم',todayH:h=>`اليوم: ${h}`});
+/* opening hours (Degania branch, from galita.co.il/contact). Editable in the sheet. */
+Object.assign(CFG,{hWeek:'10:00-16:30',hFri:'10:00-15:30',hSat:'',lwWeek:'15:00',lwFri:'14:00',hAug:'10:00-18:30',lwAug:'17:00',wsTimes:''});
 CFG.social=[['Instagram','https://www.instagram.com/galitachocolate/']];
 CFG.contact=[['סניף דגניה · טלפון','04-6755608'],['סניף דגניה · וואטסאפ','https://wa.me/972547540069'],['סניף צובה · טלפון','02-5347650'],['סניף צובה · וואטסאפ','https://wa.me/972544413781'],['טופס יצירת קשר באתר גליתא','https://www.galita.co.il/contact/']];
 const ALG=[['ללא גלוטן','Gluten-free','Без глютена','خالٍ من الغلوتين'],['גלוטן','Gluten','Глютен','غلوتين'],['חלב','Milk','Молоко','حليب'],['ביצים','Eggs','Яйца','بيض'],['אגוזים','Nuts','Орехи','مكسرات'],['בוטנים','Peanuts','Арахис','فول سوداني'],['סויה','Soy','Соя','صويا'],['שומשום','Sesame','Кунжут','سمسم'],['דגים','Fish','Рыба','سمك']];
@@ -377,8 +446,6 @@ function paintTheme(){const b=$('#theme');const d=isDark();b.innerHTML=d?SUN:MOO
 {const th=store.get('theme',null);if(th=='dark'||th=='light')root.dataset.theme=th}
 const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)};
 
-/* table number from link: ...#t5 or ?t=5 */
-const tm=(location.hash.match(/^#t(\d{1,3})$/)||[])[1]||new URLSearchParams(location.search).get('t');
 
 /* icons */
 const I={
@@ -407,7 +474,7 @@ function renderSocial(){$('#socialList').innerHTML=CFG.social.map(([n,u])=>{cons
 const TILES=[
  ['menu','menu','menuS','#ece6ff',()=>go('menu')],
  ['wifi','Wi-Fi','wifiS','#fff1d6',()=>go('wifi')],
- ['star','review','reviewS','#fff6d1',()=>window.open(CFG.reviewUrl,'_blank','noopener')],
+ ['star','review','reviewS','#fff6d1',()=>{hit('review');window.open(CFG.reviewUrl,'_blank','noopener')}],
  ['story','story','storyS','#f8ead9',()=>go('story')],
  ['kosher','kosher','kosherS','#dff5ea',()=>go('kosher')],
  ['work','work','workS','#fde6ee',()=>go('work')]
@@ -438,7 +505,7 @@ function renderHome(){
  {const ph=SIMG.some(Boolean);$('#cp').hidden=ph;$('#cn').hidden=ph}
  $('#dots').innerHTML=SL.map((_,i)=>`<i class="${i==slide?'on':''}"></i>`).join('');
  $('#tiles').innerHTML=TILES.map((x,i)=>`<button class="tile" data-i="${i}"><span class="ic" style="background:${x[3]}">${I[x[0]]}</span><strong>${esc(x[1]=='Wi-Fi'?'Wi-Fi':t(x[1]))}</strong><small>${esc(t(x[2]))}</small></button>`).join('')+
-  `<button class="tile wide" data-i="w"><span class="ic" style="background:#fff;margin:0">${I.map}</span><span><strong style="display:block">${esc(t('treas'))}</strong><small>${esc(t('treasS'))}</small></span></button>`+
+  `<button class="tile wide" data-i="w"><span class="ic" style="background:#fff;margin:0;font-size:26px">🧩</span><span><strong style="display:block">${esc(t('games'))}</strong><small>${esc(t('gamesS'))}</small></span></button>`+
   (CFG.social.length?`<button class="tile wide" data-i="s" style="background:var(--accbg)"><span class="ic" style="background:${SOC(CFG.social[0][1])[0]};margin:0">${SOC(CFG.social[0][1])[1]}</span><span><strong style="display:block">${esc(t('social'))}</strong><small>${esc(t('socialS'))}</small></span></button>`:'')+
   (CFG.contact.length?`<button class="tile wide" data-i="c" style="background:light-dark(#dff5ea,#13291f)"><span class="ic" style="background:#1f9d6b;margin:0">${CT('04-0000000')[1]}</span><span><strong style="display:block">${esc(t('contact'))}</strong><small>${esc(t('contactS'))}</small></span></button>`:'');
  renderLoyal();
@@ -468,7 +535,8 @@ function pinDialog(){
 function renderMenu(){
  const k=li();
  $('#chips').innerHTML=M.map((c,i)=>`<button data-c="${i}">${esc(c[0][k]||c[0][1]||c[0][0])}</button>`).join('');
- $('#menu').innerHTML=M.map((c,i)=>`<div class="cat" id="c${i}"><h3>${esc(c[0][k]||c[0][1]||c[0][0])}</h3>${c[1].map(it=>{const d=Array.isArray(it[5])?it[5]:it[5]?D[it[5]]:null;const dd=d&&(d[k]||d[1]||d[0]);const al=(it[6]||[]);return `<div class="it"><div><b>${esc(it[k]||it[1]||it[0])}</b>${dd?`<small>${esc(dd)}</small>`:''}${al.length?`<div class="alg">${al.map(a=>`<span class="${a=='ללא גלוטן'?'gf':''}">${esc(algT(a,k))}</span>`).join('')}</div>`:''}</div><span class="pr">${it[4]!==''&&it[4]!=null?'₪'+esc(it[4]):''}</span></div>`}).join('')}</div>`).join('')+(M.some(c=>c[1].some(it=>(it[6]||[]).length))?`<p class="note">${esc(t('algNote'))}</p>`:'');
+ $('#menu').innerHTML=M.map((c,i)=>`<div class="cat" id="c${i}"><h3>${esc(c[0][k]||c[0][1]||c[0][0])}</h3>${c[1].map(it=>{const d=Array.isArray(it[5])?it[5]:it[5]?D[it[5]]:null;const dd=d&&(d[k]||d[1]||d[0]);const al=(it[6]||[]);const ss=[it[0],it[1],it[2],it[3],...(d?d:[])].join(' ').toLowerCase();return `<div class="it" data-s="${esc(ss)}" data-a="${esc(al.join('|'))}"><div><b>${esc(it[k]||it[1]||it[0])}</b>${dd?`<small>${esc(dd)}</small>`:''}${al.length?`<div class="alg">${al.map(a=>`<span class="${a=='ללא גלוטן'?'gf':''}">${esc(algT(a,k))}</span>`).join('')}</div>`:''}</div><span class="pr">${it[4]!==''&&it[4]!=null?'₪'+esc(it[4]):''}</span></div>`}).join('')}</div>`).join('')+(M.some(c=>c[1].some(it=>(it[6]||[]).length))?`<p class="note">${esc(t('algNote'))}</p>`:'')+`<div class="mempty" id="mempty" hidden><p>${esc(t('noRes'))}</p><button id="mclr">${esc(t('clear'))}</button></div>`;
+ renderFilters();applyFilter();
 }
 
 /* wifi */
@@ -518,9 +586,9 @@ $('#dlg').addEventListener('click',e=>{if(e.target.id=='dlg')closeDlg()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')closeDlg()});
 
 /* views */
-const V=['home','menu','wifi','story','work','kosher','treasure','admin','social','contact'];
+const V=['home','menu','wifi','story','work','kosher','treasure','admin','social','contact','games','memory','trivia'];
 function go(v){if(v!='admin'&&location.hash=='#admin')try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
-V.forEach(x=>$('#v-'+x).hidden=x!==v);if(v=='wifi')renderWifi();if(v=='treasure')renderMap();scrollTo(0,0);cur=v}
+V.forEach(x=>$('#v-'+x).hidden=x!==v);if(v=='wifi')renderWifi();if(v=='treasure')renderMap();if(v=='games')renderGames();if(v=='memory'&&!MEM.cards.length)newMem();if(v=='trivia'){if(QZ.i>=QZ.list.length||!QZ.list.length)newQuiz();else renderQuiz()}if(v=='home')renderToday();scrollTo(0,0);cur=v;hit(v)}
 let cur='home';
 
 function applyLang(){
@@ -528,14 +596,14 @@ function applyLang(){
  document.querySelectorAll('[data-t]').forEach(e=>{const k=e.dataset.t;const v=k=='wifiS'&&e.closest('#v-wifi')?t('wifiS2'):t(k);if(typeof v=='string')e.textContent=v});
  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==lang));
  document.title=t('name');
- if(tm){const b=$('#tbl');b.hidden=false;b.textContent=`${t('table')} ${tm}`}
- paintTheme();renderHome();renderMenu();renderTexts();renderSocial();renderContact();if(cur=='wifi')renderWifi();if(cur=='treasure')renderMap();
+ paintTheme();renderHome();renderMenu();renderTexts();renderSocial();renderContact();if(cur=='wifi')renderWifi();if(cur=='treasure')renderMap();if(cur=='games')renderGames();if(cur=='memory')renderMem();if(cur=='trivia')renderQuiz();renderToday();
+ $('#q').placeholder=t('search');$('#flt').setAttribute('aria-label',t('filter'));$('#flt').title=t('filter');
 }
 
 /* events */
 document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;store.set('lang',lang);applyLang()});
-$('#tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;if(b.dataset.i=='w')go('treasure');else if(b.dataset.i=='s')go('social');else if(b.dataset.i=='c')go('contact');else TILES[+b.dataset.i][4]()});
-document.querySelectorAll('.back').forEach(b=>{if(b.id!='treset')b.addEventListener('click',()=>go('home'))});
+$('#tiles').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;if(b.dataset.i=='w')go('games');else if(b.dataset.i=='s')go('social');else if(b.dataset.i=='c')go('contact');else TILES[+b.dataset.i][4]()});
+document.querySelectorAll('.back').forEach(b=>{if(b.id!='treset')b.addEventListener('click',()=>go(b.dataset.back||'home'))});
 $('#cp').onclick=()=>goSlide(slide+(rtl()?1:-1));
 $('#cn').onclick=()=>goSlide(slide+(rtl()?-1:1));
 $('#car').addEventListener('scroll',()=>{const c=$('#car');const i=Math.round(Math.abs(c.scrollLeft)/c.clientWidth);if(i!==slide){slide=i;$('#dots').innerHTML=SL.map((_,j)=>`<i class="${j==slide?'on':''}"></i>`).join('')}},{passive:true});
@@ -547,6 +615,103 @@ $('#copyNet').onclick=()=>{navigator.clipboard?.writeText(CFG.ssid).then(()=>toa
 $('#treset').onclick=()=>{store.set('solved',0);store.set('answers',[]);renderMap()};
 setInterval(()=>{if(cur=='home'&&!document.hidden&&!$('#dlg').classList.contains('on'))goSlide(slide+1)},5000);
 
+
+/* ===== menu search & filter ===== */
+const FS=new Set();
+const GF='ללא גלוטן';
+function renderFilters(){
+ const k=li(),all=new Set();M.forEach(c=>c[1].forEach(it=>(it[6]||[]).forEach(a=>all.add(a))));
+ const opts=[];if(all.has(GF))opts.push(['+'+GF,algT(GF,k)]);
+ ALG.forEach(a=>{if(a[0]!=GF&&all.has(a[0]))opts.push(['-'+a[0],`${t('without')} ${a[k]}`])});
+ [...FS].forEach(f=>{if(!opts.some(o=>o[0]==f))FS.delete(f)});
+ $('#flt').hidden=!opts.length;
+ $('#fch').innerHTML=opts.map(([f,n])=>`<button data-f="${esc(f)}" aria-pressed="${FS.has(f)}">${esc(n)}</button>`).join('');
+ $('#flt').innerHTML=$('#flt').innerHTML.replace(/<i>.*<\/i>/,'')+(FS.size?`<i>${FS.size}</i>`:'');
+ $('#flt').setAttribute('aria-pressed',FS.size>0);
+}
+function applyFilter(){
+ const q=$('#q').value.trim().toLowerCase();let any=false;const on=q||FS.size;
+ document.querySelectorAll('#menu .cat').forEach(c=>{let n=0;c.querySelectorAll('.it').forEach(e=>{const a=e.dataset.a?e.dataset.a.split('|'):[];
+  const ok=(!q||e.dataset.s.includes(q))&&[...FS].every(f=>f[0]=='+'?a.includes(f.slice(1)):!a.includes(f.slice(1)));e.hidden=!ok;if(ok)n++});
+  c.hidden=!n;if(n)any=true});
+ $('#mempty').hidden=any;$('#chips').hidden=!!on;
+}
+$('#q').addEventListener('input',applyFilter);
+$('#q').addEventListener('keydown',e=>{if(e.key=='Enter')e.target.blur()});
+$('#flt').onclick=()=>{const f=$('#fch');f.hidden=!f.hidden;$('#flt').setAttribute('aria-expanded',!f.hidden)};
+$('#fch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.f;FS.has(f)?FS.delete(f):FS.add(f);renderFilters();applyFilter()});
+$('#menu').addEventListener('click',e=>{if(e.target.id=='mclr'){$('#q').value='';FS.clear();renderFilters();applyFilter()}});
+
+/* ===== today's hours & next workshop ===== */
+const hm=s=>{const m=String(s||'').match(/(\d{1,2})[:.](\d{2})/);return m?(+m[1])*60+(+m[2]):null};
+const fmt=n=>`${String(Math.floor(n/60)).padStart(2,'0')}:${String(n%60).padStart(2,'0')}`;
+function ilNow(){const p={};new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short',month:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ return {d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),m:+p.month,min:(+p.hour%24)*60+(+p.minute)}}
+function dayHours(d,m){const aug=m==8&&d<5&&hm(CFG.hAug)!=null;
+ const h=String(aug?CFG.hAug:d==6?CFG.hSat:d==5?CFG.hFri:CFG.hWeek||'');const all=h.match(/\d{1,2}[:.]\d{2}/g)||[];
+ if(all.length<2)return null;return {o:hm(all[0]),c:hm(all[1]),lw:hm(aug?CFG.lwAug:d==5?CFG.lwFri:d==6?'':CFG.lwWeek)}}
+function renderToday(){
+ const b=$('#today');if(!b)return;const n=ilNow();if(n.d<0){b.hidden=true;return}
+ const h=dayHours(n.d,n.m);let l1,l2='',on=false;
+ if(h&&n.min<h.o){l1=t('opensToday')(fmt(h.o))}
+ else if(h&&n.min<h.c){on=true;l1=`${t('openNow')} · ${t('until')(fmt(h.c))}`}
+ else{let k=1,nh=null;for(;k<=7;k++){nh=dayHours((n.d+k)%7,n.m);if(nh)break}
+  l1=t('closedNow')+(nh?` · ${t('opensOn')(k==1?t('tomorrow'):t('days')[(n.d+k)%7],fmt(nh.o))}`:'')}
+ if(h&&n.min<h.c){const ts=String(CFG.wsTimes||'').split(/[,،;\s]+/).map(hm).filter(x=>x!=null).sort((a,b)=>a-b).filter(x=>h.lw==null||x<=h.lw);
+  const nx=ts.find(x=>x>=n.min);
+  if(nx!=null)l2=t('nextWs')(fmt(nx));else if(!ts.length&&h.lw!=null&&n.min<=h.lw)l2=t('lastWs')(fmt(h.lw));else if(h.lw!=null||ts.length)l2=t('wsDone')}
+ if(!on&&h&&n.min<h.o)l2=l2||'';
+ b.innerHTML=`<span class="dot${on?' on':''}"></span><span><b>${esc(l1)}</b>${l2?`<small>${esc(l2)}</small>`:''}</span><span class="go" aria-hidden="true">‹</span>`;b.hidden=false;
+}
+$('#today').onclick=()=>go('work');
+setInterval(()=>{if(cur=='home'&&!document.hidden)renderToday()},60000);
+
+/* ===== games ===== */
+function renderGames(){
+ const G=[['treasure','🗺️','#f1dfb9',t('treas'),t('treasG')],['memory','🃏','light-dark(#f9e4d8,#3b2218)',t('mem'),t('memS')],['trivia','🍫','light-dark(#f4e6d4,#33261b)',t('triv'),t('trivS')]];
+ $('#glist').innerHTML=G.map(g=>`<button class="gcard" data-g="${g[0]}"><span class="ge" style="background:${g[2]}">${g[1]}</span><span><strong>${esc(g[3])}</strong><small>${esc(g[4])}</small></span></button>`).join('');
+}
+$('#glist').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)go(b.dataset.g)});
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const MEM={cards:[],open:[],moves:0,busy:false};
+function newMem(){MEM.cards=shuf([...'🍫🍦🧇☕🥚🐰'].flatMap(x=>[x,x])).map(x=>({x,ok:false}));MEM.open=[];MEM.moves=0;MEM.busy=false;renderMem()}
+function renderMem(){$('#mgrid').innerHTML=MEM.cards.map((c,i)=>`<button class="mc${c.ok?' ok':MEM.open.includes(i)?' up':''}" data-m="${i}" aria-label="${i+1}"><span>${c.ok||MEM.open.includes(i)?c.x:''}</span></button>`).join('');$('#mmoves').textContent=t('moves')(MEM.moves)}
+$('#mgrid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b||MEM.busy)return;const i=+b.dataset.m,c=MEM.cards[i];if(c.ok||MEM.open.includes(i))return;
+ MEM.open.push(i);if(MEM.open.length==2){MEM.moves++;const [a,z]=MEM.open;
+  if(MEM.cards[a].x==MEM.cards[z].x){MEM.cards[a].ok=MEM.cards[z].ok=true;MEM.open=[];if(MEM.cards.every(c=>c.ok))setTimeout(()=>{openDlg(`<div style="text-align:center"><div style="font-size:54px">🏆</div><h3>${esc(t('memWin')(MEM.moves))}</h3><button class="btn" id="mw">${esc(t('again'))}</button></div>`);$('#mw').onclick=()=>{closeDlg();newMem()}},400)}
+  else{MEM.busy=true;setTimeout(()=>{MEM.open=[];MEM.busy=false;renderMem()},900)}}
+ renderMem()});
+$('#mnew').onclick=newMem;
+/* quiz: [question x4, [correct x4], [wrong1 x4], [wrong2 x4]] */
+const QS=[
+ [['מאיזה פרי מכינים שוקולד?','What fruit is chocolate made from?','Из какого плода делают шоколад?','من أي ثمرة تُصنع الشوكولاتة؟'],['מפולי קקאו','Cocoa beans','Из какао-бобов','من حبوب الكاكاو'],['מפולי קפה','Coffee beans','Из кофейных зёрен','من حبوب القهوة'],['מבוטנים','Peanuts','Из арахиса','من الفول السوداني']],
+ [['איפה גדלים עצי הקקאו?','Where do cocoa trees grow?','Где растут какао-деревья?','أين تنمو أشجار الكاكاو؟'],['במקומות חמים ולחים, קרוב לקו המשווה','In hot, humid places near the equator','В жарких и влажных местах у экватора','في أماكن حارة ورطبة قرب خط الاستواء'],['בקוטב הצפוני','At the North Pole','На Северном полюсе','في القطب الشمالي'],['במדבר','In the desert','В пустыне','في الصحراء']],
+ [['איפה גדל פרי הקקאו על העץ?','Where on the tree does the cocoa pod grow?','Где на дереве растёт плод какао?','أين تنمو ثمرة الكاكاو على الشجرة؟'],['ישר על הגזע ועל הענפים העבים','Right on the trunk and thick branches','Прямо на стволе и толстых ветках','مباشرة على الجذع والأغصان السميكة'],['מתחת לאדמה, כמו תפוח אדמה','Underground, like a potato','Под землёй, как картошка','تحت الأرض مثل البطاطا'],['רק בקצה העלים','Only at the tips of the leaves','Только на кончиках листьев','فقط على أطراف الأوراق']],
+ [['באיזה שוקולד יש הכי הרבה קקאו?','Which chocolate has the most cocoa?','В каком шоколаде больше всего какао?','أي شوكولاتة فيها أكبر كمية من الكاكاو؟'],['שוקולד מריר','Dark chocolate','В горьком','الشوكولاتة الداكنة'],['שוקולד חלב','Milk chocolate','В молочном','شوكولاتة الحليب'],['שוקולד לבן','White chocolate','В белом','الشوكولاتة البيضاء']],
+ [['ממה עשוי שוקולד לבן?','What is white chocolate made of?','Из чего делают белый шоколад?','مما تُصنع الشوكولاتة البيضاء؟'],['חמאת קקאו, חלב וסוכר','Cocoa butter, milk and sugar','Из какао-масла, молока и сахара','زبدة الكاكاو والحليب والسكر'],['שמנת וקמח','Cream and flour','Из сливок и муки','القشطة والطحين'],['וניל בלבד','Only vanilla','Только из ванили','الفانيلا فقط']],
+ [['למה שוקולד נמס בפה?','Why does chocolate melt in your mouth?','Почему шоколад тает во рту?','لماذا تذوب الشوكولاتة في الفم؟'],['כי הוא נמס בערך בחום של הגוף שלנו','It melts at about our body temperature','Он плавится примерно при температуре тела','لأنها تذوب تقريبًا بحرارة جسمنا'],['כי יש בו מים קפואים','It has frozen water inside','В нём замёрзшая вода','لأن فيها ماء متجمدًا'],['כי הוא עשוי מסוכר בלבד','It is made only of sugar','Он сделан только из сахара','لأنها مصنوعة من السكر فقط']],
+ [['מה עושים עם פולי הקקאו אחרי הקטיף?','What happens to cocoa beans after harvest?','Что делают с какао-бобами после сбора?','ماذا يفعلون بحبوب الكاكاو بعد القطف؟'],['מתסיסים, מייבשים וקולים אותם','They are fermented, dried and roasted','Их ферментируют, сушат и обжаривают','تُخمَّر وتُجفَّف وتُحمَّص'],['שותלים אותם מיד שוב','They are planted again right away','Их сразу сажают снова','تُزرع من جديد فورًا'],['מקפיאים אותם','They are frozen','Их замораживают','تُجمَّد']]
+];
+const QZ={list:[],i:0,score:0,ans:null};
+function newQuiz(){QZ.list=shuf(QS).slice(0,6).map(q=>({q,o:shuf([0,1,2])}));QZ.i=0;QZ.score=0;QZ.ans=null;renderQuiz()}
+function renderQuiz(){const k=li(),n=QZ.list.length;
+ if(QZ.i>=n){$('#qprog').textContent='';$('#qbox').innerHTML=`<div style="text-align:center"><div style="font-size:54px">${QZ.score>=n-1?'🏆':'🍫'}</div><p class="qq">${esc(t('qend')(QZ.score,n))}</p><button class="btn" id="qre">${esc(t('again'))}</button></div>`;$('#qre').onclick=newQuiz;return}
+ const c=QZ.list[QZ.i];$('#qprog').textContent=t('qn')(QZ.i+1,n);
+ $('#qbox').innerHTML=`<p class="qq">${esc(c.q[0][k])}</p>${c.o.map(j=>`<button class="qopt${QZ.ans==null?'':j==0?' ok':j==QZ.ans?' no':''}" data-o="${j}">${esc(c.q[j+1][k])}</button>`).join('')}${QZ.ans==null?'':`<p class="msg" style="color:${QZ.ans==0?'#2e9d5b':'var(--acc)'}">${esc(QZ.ans==0?t('qGood'):t('qBad'))}</p><button class="btn" id="qnx">${esc(t('next'))}</button>`}`;
+ const nx=$('#qnx');if(nx)nx.onclick=()=>{QZ.i++;QZ.ans=null;renderQuiz()};
+}
+$('#qbox').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b||QZ.ans!=null)return;QZ.ans=+b.dataset.o;if(QZ.ans==0)QZ.score++;renderQuiz()});
+
+/* ===== anonymous visit statistics ===== */
+let SID='';try{SID=sessionStorage.getItem('galita.sid')||'';if(!SID){SID=Math.random().toString(36).slice(2,12);sessionStorage.setItem('galita.sid',SID)}}catch(e){}
+let NEWV=false;try{NEWV=!localStorage.getItem('galita.seen');localStorage.setItem('galita.seen','1')}catch(e){}
+const HSEEN={};
+function hit(v){
+ if(!CFG.apiUrl||location.protocol=='file:'||v=='admin'||location.hash=='#admin'||store.get('nostat',false))return;
+ if(HSEEN[v]&&v!='review')return;HSEEN[v]=1;
+ try{fetch(CFG.apiUrl,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'hit',v,l:lang,s:SID,n:NEWV?1:0})}).catch(()=>{})}catch(e){}
+ NEWV=false;
+}
 
 /* ===== Content from the Google Sheet (the admin area) ===== */
 const SIMG=[];
@@ -567,7 +732,7 @@ function applySheet(S){
   menu[idx[c]][1].push([n,r[4]||'',r[6]||'',r[8]||'',pr,[r[3]||'',r[5]||'',r[7]||'',r[9]||''],(r[11]||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean)])});
  if(menu.length){M.length=0;menu.forEach(x=>M.push(x))}
  const map={name:'name',tag:'tag',treasureIntro:'treasI',treasureWin:'winS',loyaltyGift:'full',footer:'foot'},para={story:'storyP',workshops:'workP',kosher:'kosherP'};
- const set={wifiName:'ssid',wifiPassword:'wifiPass',bookingLink:'bookUrl',reviewLink:'reviewUrl',phone:'phone',kosherImage:'kosherImg'};
+ const set={wifiName:'ssid',wifiPassword:'wifiPass',bookingLink:'bookUrl',reviewLink:'reviewUrl',phone:'phone',kosherImage:'kosherImg',hoursWeek:'hWeek',hoursFri:'hFri',hoursSat:'hSat',lastWorkshopWeek:'lwWeek',lastWorkshopFri:'lwFri',hoursAugust:'hAug',lastWorkshopAugust:'lwAug',workshopTimes:'wsTimes'};
  const soc=(S.tx||[]).filter(r=>(r[0]||'').trim()=='social'&&https((r[3]||'').trim())).map(r=>[(r[2]||'').trim()||'Link',r[3].trim()]);if((S.tx||[]).some(r=>(r[0]||'').trim()=='social'))CFG.social=soc;
  const con=(S.tx||[]).filter(r=>(r[0]||'').trim()=='contact'&&CT(String(r[3]||''))).map(r=>[(r[2]||'').trim(),String(r[3]).trim()]);if((S.tx||[]).some(r=>(r[0]||'').trim()=='contact'))CFG.contact=con;
  (S.tx||[]).slice(1).forEach(r=>{const k=(r[0]||'').trim();if(k=='social'||k=='contact')return;
@@ -603,7 +768,7 @@ let A=null,CAT=[],atab='menu',dirty=false,apw='';
 try{apw=sessionStorage.getItem('galita.pw')||''}catch(e){}
 const LN=['עברית','English','Русский','العربية'];
 const api=async b=>{const r=await fetch(CFG.apiUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({pw:apw},b))});return r.json()};
-const SETK={wifiName:1,wifiPassword:1,bookingLink:1,reviewLink:1,phone:1,kosherImage:1};
+const SETK={wifiName:1,wifiPassword:1,bookingLink:1,reviewLink:1,phone:1,kosherImage:1,hoursWeek:1,hoursFri:1,hoursSat:1,lastWorkshopWeek:1,lastWorkshopFri:1,hoursAugust:1,lastWorkshopAugust:1,workshopTimes:1};
 function fromSheet(d){
  A=JSON.parse(JSON.stringify(d));
  const cat={};(A.cats||[]).slice(1).forEach(r=>{if(r[0])cat[r[0]]=r});
@@ -625,7 +790,7 @@ const inp=(path,v,cls='ain',ph='')=>`<input class="${cls}" data-p="${path}" valu
 const ta=(path,v)=>`<textarea class="ata" data-p="${path}">${esc(v||'')}</textarea>`;
 const tr=(rows)=>`<details class="atr"><summary>תרגומים (אנגלית, רוסית, ערבית)</summary>${rows}</details>`;
 function aRender(){
- document.querySelectorAll('#atabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at==atab));
+ document.querySelectorAll('#atabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at==atab));$('.asave').hidden=atab=='st';
  document.querySelectorAll('#atabs button').forEach(b=>b.style.cssText=b.dataset.at==atab?'background:var(--acc);color:var(--on);border-color:var(--acc)':'');
  let h='';
  if(atab=='menu'){
@@ -661,12 +826,30 @@ function aRender(){
   A.tx.map((r,i)=>[r,i]).filter(([r])=>r[0]=='contact').map(([r,i])=>{const c=CT(String(r[3]||''));return `<div class="card"><div class="arow"><span class="si" style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:${c?c[0]:'#bbb'}">${c?c[1]:''}</span>${inp(`t.${i}.2`,r[2],'ain','כותרת, למשל סניף דגניה · טלפון')}</div><div class="alab" style="margin-top:8px">טלפון, קישור וואטסאפ (https://wa.me/972...), אימייל או קישור https://</div>${inp(`t.${i}.3`,r[3],'ain','04-1234567')}${c?'':'<div class="alab" style="color:#c0392b">הערך לא מזוהה ולא יוצג באתר</div>'}
    <div class="arow" style="margin-top:8px"><span style="flex:1"></span><button class="ab" data-act="coup" data-i="${i}" aria-label="למעלה">↑</button><button class="ab del" data-act="codel" data-i="${i}">מחיקה</button></div></div>`}).join('')+(has?`<button class="ab add" data-act="coadd">+ הוספת פרט קשר</button>`:'');
  }
+ if(atab=='st'){h=`<div class="card" id="stbox"><p style="margin:0">טוען נתונים…</p></div><div class="card"><label class="chk"><input type="checkbox" data-act="nostat" ${store.get('nostat',false)?'checked':''}>לא לספור כניסות מהמכשיר הזה (מומלץ לטלפונים של הצוות)</label></div>`;setTimeout(loadStats,0)}
  if(atab=='rd'){
   h=A.rd.slice(1).map((r,ri)=>{const i=ri+1;return `<div class="card"><b>חידה ${i}</b>${ta(`r.${i}.1`,r[1])}<div class="alab" style="margin-top:8px">תשובות נכונות, מופרדות בפסיק</div>${inp(`r.${i}.2`,r[2])}
    ${tr([3,4,5].map((c,j)=>`<div class="alab">${LN[j+1]}</div>${ta(`r.${i}.${c}`,r[c])}`).join(''))}
    <div class="arow" style="margin-top:8px"><span style="flex:1"></span><button class="ab" data-act="rup" data-i="${i}" aria-label="למעלה">↑</button><button class="ab del" data-act="rdel" data-i="${i}">מחיקה</button></div></div>`}).join('')+`<button class="ab add" data-act="radd">+ הוספת חידה</button>`;
  }
  $('#abody').innerHTML=h;
+}
+const PGN={home:'דף הבית',menu:'תפריט',wifi:'Wi-Fi',story:'סיפור גליתא',work:'סדנאות',kosher:'כשרות',treasure:'אוצר גליתא',social:'רשתות חברתיות',contact:'שירות לקוחות',games:'משחקים',memory:'משחק זיכרון',trivia:'חידון שוקולד',review:'ביקורת בגוגל'};
+const LGN={he:'עברית',en:'English',ru:'Русский',ar:'العربية'};
+async function loadStats(){const box=$('#stbox');if(!box)return;
+ try{const r=await api({action:'stats',days:30});
+  if(!r.ok){box.innerHTML=r.error=='unknown action'?`<b>צריך לעדכן את הסקריפט כדי לראות סטטיסטיקות</b><p style="margin:6px 0 0">פתחו את הגיליון, תוספים ← Apps Script, הדביקו את הקוד החדש של Code.gs (השאירו את הסיסמה שלכם), ואז פריסה ← ניהול פריסות ← עריכה ← גרסה חדשה ← פריסה.</p>`:'שגיאה: '+esc(r.error||'');return}
+  const S=r.stats,bar=(o,names)=>{const e=Object.entries(o).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...e.map(x=>x[1]));return e.map(([k,v])=>`<div class="srow"><span>${esc(names[k]||k)}</span><i style="width:${Math.round(v/mx*60)}%"></i><b>${v}</b></div>`).join('')||'<p class="sub">אין עדיין נתונים</p>'};
+  const days=[];for(let i=29;i>=0;i--){const d=new Date(Date.now()-i*864e5);days.push(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem'}).format(d))}
+  const mx=Math.max(1,...days.map(d=>S.byDay[d]||0));
+  const hrs={};Object.keys(S.hours).sort((a,b)=>a-b).forEach(h=>hrs[h]=S.hours[h]);
+  box.innerHTML=`<b>30 הימים האחרונים</b><div class="sk" style="margin-top:10px"><div><b>${S.today}</b><span>ביקורים היום</span></div><div><b>${S.visits}</b><span>ביקורים</span></div><div><b>${S.views}</b><span>צפיות בעמודים</span></div></div>
+   <div class="alab" style="margin-top:14px">ביקורים לפי יום</div><div class="sbars">${days.map(d=>`<i title="${d}: ${S.byDay[d]||0}" style="height:${Math.round((S.byDay[d]||0)/mx*100)}%"></i>`).join('')}</div>
+   <div class="alab" style="margin-top:14px">העמודים הפופולריים</div>${bar(S.pages,PGN)}
+   <div class="alab" style="margin-top:14px">שפות</div>${bar(S.langs,LGN)}
+   <div class="alab" style="margin-top:14px">שעות עומס (כניסות לפי שעה)</div>${Object.entries(hrs).map(([h,v])=>`<div class="srow"><span>${String(h).padStart(2,'0')}:00</span><i style="width:${Math.round(v/Math.max(1,...Object.values(hrs))*60)}%"></i><b>${v}</b></div>`).join('')||'<p class="sub">אין עדיין נתונים</p>'}
+   <p class="sub" style="margin-top:12px">${S.newVisitors} מבקרים חדשים. הספירה אנונימית, בלי שמות ובלי פרטים אישיים.</p>`;
+ }catch(e){box.textContent='אין חיבור לשרת. נסו שוב.'}
 }
 function setPath(p,v){const a=p.split('.');
  if(a[0]=='c')CAT[+a[1]].n[+a[3]]=v;
@@ -694,6 +877,7 @@ $('#abody').addEventListener('input',e=>{const p=e.target.dataset.p;if(p){setPat
 $('#abody').addEventListener('change',async e=>{
  const el=e.target;
  if(el.dataset.act=='alg'){const it=CAT[+el.dataset.ci].items[+el.dataset.ii];const cur=new Set((it[11]||'').split(/,\s*/).filter(Boolean));el.checked?cur.add(el.value):cur.delete(el.value);if(el.checked&&el.value=='גלוטן')cur.delete('ללא גלוטן');if(el.checked&&el.value=='ללא גלוטן')cur.delete('גלוטן');it[11]=ALG.map(a=>a[0]).filter(a=>cur.has(a)).join(', ');markDirty();aRender();return}
+ if(el.dataset.act=='nostat'){store.set('nostat',el.checked);return}
  if(el.dataset.act=='hide'){CAT[+el.dataset.ci].items[+el.dataset.ii][10]=el.checked?'כן':'';markDirty();aRender();return}
  if(el.dataset.up&&el.files[0]){$('#astat').textContent='מעלה תמונה…';
   try{const r=await api({action:'upload',name:el.files[0].name,mime:'image/jpeg',data:await resize(el.files[0])});
@@ -734,6 +918,7 @@ window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.return
 applySheet(store.get('sheet',null));
 applyLang();
 loadSheet();
+if(location.hash!='#admin')hit('home');
 const hr=()=>{if(location.hash=='#admin'){go('admin');if(apw&&!A)aLogin()}};window.addEventListener('hashchange',hr);hr();
 }
 </script>
