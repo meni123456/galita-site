@@ -140,6 +140,8 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 /* today strip */
+.todayw{display:flex;gap:8px;margin:0 0 14px}.todayw .today{margin:0;flex:1}
+.tcall{flex:none;width:64px;border:0;border-radius:18px;background:var(--card);box-shadow:0 2px 14px #4a2a1a0d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;color:var(--acc);padding:6px 4px;line-height:1.2}.tcall span{width:30px;height:30px;border-radius:50%;background:#1f9d6b;display:grid;place-items:center}.tcall span svg{width:16px;height:16px}
 .today{display:flex;align-items:center;gap:12px;width:100%;border:0;background:var(--card);border-radius:18px;padding:12px 16px;margin:0 0 14px;box-shadow:0 2px 14px #4a2a1a0d;text-align:start}
 .today .dot{width:10px;height:10px;border-radius:50%;flex:none;background:#9e8f85}.today .dot.on{background:#2e9d5b;box-shadow:0 0 0 4px #2e9d5b26}
 .today b{display:block;font-size:15px;font-weight:700}.today small{display:block;color:var(--soft);font-size:13px;margin-top:1px}
@@ -199,7 +201,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
     <button class="cnav p" id="cp" aria-label="Left">‹</button><button class="cnav n" id="cn" aria-label="Right">›</button>
     <div class="dots" id="dots"></div>
   </div>
-  <button class="today" id="today" hidden></button>
+  <div class="todayw" id="todayw" hidden><button class="today" id="today"></button><button class="tcall" id="tcall"></button></div>
   <div class="grid" id="tiles"></div>
   <div class="card" id="loyal">
     <div class="row"><div><h2 data-t="loyT">כרטיס נאמנות</h2><div class="sub" data-t="loyS">צברו חותמות וקבלו הטבה</div></div><span class="pill" id="lcount">0 / 8</span></div>
@@ -507,7 +509,7 @@ function renderHome(){
  $('#tiles').innerHTML=TILES.map((x,i)=>`<button class="tile" data-i="${i}"><span class="ic" style="background:${x[3]}">${I[x[0]]}</span><strong>${esc(x[1]=='Wi-Fi'?'Wi-Fi':t(x[1]))}</strong><small>${esc(t(x[2]))}</small></button>`).join('')+
   `<button class="tile wide" data-i="w"><span class="ic" style="background:#fff;margin:0;font-size:26px">🧩</span><span><strong style="display:block">${esc(t('games'))}</strong><small>${esc(t('gamesS'))}</small></span></button>`+
   (CFG.social.length?`<button class="tile wide" data-i="s" style="background:var(--accbg)"><span class="ic" style="background:${SOC(CFG.social[0][1])[0]};margin:0">${SOC(CFG.social[0][1])[1]}</span><span><strong style="display:block">${esc(t('social'))}</strong><small>${esc(t('socialS'))}</small></span></button>`:'')+
-  (CFG.contact.length?`<button class="tile wide" data-i="c" style="background:light-dark(#dff5ea,#13291f)"><span class="ic" style="background:#1f9d6b;margin:0">${CT('04-0000000')[1]}</span><span><strong style="display:block">${esc(t('contact'))}</strong><small>${esc(t('contactS'))}</small></span></button>`:'');
+  '';
  renderLoyal();
 }
 const rtl=()=>document.documentElement.dir=='rtl';
@@ -651,7 +653,7 @@ function dayHours(d,m){const aug=m==8&&d<5&&hm(CFG.hAug)!=null;
  const h=String(aug?CFG.hAug:d==6?CFG.hSat:d==5?CFG.hFri:CFG.hWeek||'');const all=h.match(/\d{1,2}[:.]\d{2}/g)||[];
  if(all.length<2)return null;return {o:hm(all[0]),c:hm(all[1]),lw:hm(aug?CFG.lwAug:d==5?CFG.lwFri:d==6?'':CFG.lwWeek)}}
 function renderToday(){
- const b=$('#today');if(!b)return;const n=ilNow();if(n.d<0){b.hidden=true;return}
+ const b=$('#today');if(!b)return;const n=ilNow();if(n.d<0){$('#todayw').hidden=true;return}
  const h=dayHours(n.d,n.m);let l1,l2='',on=false;
  if(h&&n.min<h.o){l1=t('opensToday')(fmt(h.o))}
  else if(h&&n.min<h.c){on=true;l1=`${t('openNow')} · ${t('until')(fmt(h.c))}`}
@@ -663,9 +665,9 @@ function renderToday(){
   const nx=ts.find(x=>x>=n.min);
   if(nx!=null)l2=t('nextWs')(fmt(nx));else if(!ts.length&&h.lw!=null&&n.min<=h.lw)l2=t('lastWs')(fmt(h.lw));else if(h.lw!=null||ts.length)l2=t('wsDone')}
  if(!on&&h&&n.min<h.o)l2=l2||'';
- b.innerHTML=`<span class="dot${on?' on':''}"></span><span><b>${esc(l1)}</b>${l2?`<small>${esc(l2)}</small>`:''}</span><span class="go" aria-hidden="true">‹</span>`;b.hidden=false;
+ b.innerHTML=`<span class="dot${on?' on':''}"></span><span><b>${esc(l1)}</b>${l2?`<small>${esc(l2)}</small>`:''}</span><span class="go" aria-hidden="true">‹</span>`;$('#todayw').hidden=false;$('#tcall').innerHTML=`<span>${CT('04-0000000')[1]}</span>${esc(t('contact'))}`;$('#tcall').hidden=!CFG.contact.length;
 }
-$('#today').onclick=()=>go('work');
+$('#today').onclick=()=>go('work');$('#tcall').onclick=()=>go('contact');
 setInterval(()=>{if(cur=='home'&&!document.hidden)renderToday()},60000);
 
 /* ===== games ===== */
