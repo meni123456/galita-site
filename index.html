@@ -178,6 +178,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
 /* warm palette */
 :root{--acc:light-dark(#b4532f,#f19a74)!important;--accbg:light-dark(#f9e4d8,#3b2218)!important;--mint:light-dark(#f4e6d4,#2e2318)!important}
 .tile[data-i="0"] .ic{background:light-dark(#f6e0d2,#3b2218)!important}
+.tile[data-i="5"] .ic{background:light-dark(#fff1d6,#3a2e14)!important}
 .tile[data-i="1"] .ic{background:light-dark(#fff6d1,#3a2e14)!important}
 .tile[data-i="2"] .ic{background:light-dark(#f4e6d4,#33261b)!important}
 .tile[data-i="3"] .ic{background:light-dark(#efe6d6,#2f281c)!important}
@@ -453,6 +454,7 @@ const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearT
 
 /* icons */
 const I={
+ games:'<span style="font-size:24px;line-height:1">🧩</span>',
  menu:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#6b4bd6" stroke-width="2" stroke-linecap="round"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg>',
  wifi:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e08a00" stroke-width="2.2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.3" fill="#e08a00"/></svg>',
  star:'<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="#f5b400"/></svg>',
@@ -480,7 +482,8 @@ const TILES=[
  ['star','review','reviewS','#fff6d1',()=>{hit('review');window.open(CFG.reviewUrl,'_blank','noopener')}],
  ['story','story','storyS','#f8ead9',()=>go('story')],
  ['kosher','kosher','kosherS','#dff5ea',()=>go('kosher')],
- ['work','work','workS','#fde6ee',()=>go('work')]
+ ['work','work','workS','#fde6ee',()=>go('work')],
+ ['games','games','gamesS','#fff1d6',()=>go('games')]
 ];
 
 /* slides: inline illustrations */
@@ -508,7 +511,6 @@ function renderHome(){
  {const ph=SIMG.some(Boolean);$('#cp').hidden=ph;$('#cn').hidden=ph}
  $('#dots').innerHTML=SL.map((_,i)=>`<i class="${i==slide?'on':''}"></i>`).join('');
  $('#tiles').innerHTML=TILES.map((x,i)=>`<button class="tile${TILES.length%2&&i==TILES.length-1?' odd':''}" data-i="${i}"><span class="ic" style="background:${x[3]}">${I[x[0]]}</span><strong>${esc(x[1]=='Wi-Fi'?'Wi-Fi':t(x[1]))}</strong><small>${esc(t(x[2]))}</small></button>`).join('')+
-  `<button class="tile wide" data-i="w"><span class="ic" style="background:#fff;margin:0;font-size:26px">🧩</span><span><strong style="display:block">${esc(t('games'))}</strong><small>${esc(t('gamesS'))}</small></span></button>`+
   (CFG.social.length?`<button class="tile wide" data-i="s" style="background:var(--accbg)"><span class="ic" style="background:${SOC(CFG.social[0][1])[0]};margin:0">${SOC(CFG.social[0][1])[1]}</span><span><strong style="display:block">${esc(t('social'))}</strong><small>${esc(t('socialS'))}</small></span></button>`:'')+
   '';
  renderLoyal();
