@@ -201,7 +201,7 @@ footer{text-align:center;color:var(--soft);font-size:13px;margin-top:26px}
     <button class="cnav p" id="cp" aria-label="Left">‹</button><button class="cnav n" id="cn" aria-label="Right">›</button>
     <div class="dots" id="dots"></div>
   </div>
-  <div class="todayw" id="todayw" hidden><button class="today" id="today"></button><button class="tcall" id="tcall"></button></div>
+  <div class="todayw" id="todayw" hidden><button class="today" id="today"></button></div>
   <div class="grid" id="tiles"></div>
   <div class="card" id="loyal">
     <div class="row"><div><h2 data-t="loyT">כרטיס נאמנות</h2><div class="sub" data-t="loyS">צברו חותמות וקבלו הטבה</div></div><span class="pill" id="lcount">0 / 8</span></div>
@@ -665,9 +665,9 @@ function renderToday(){
   const nx=ts.find(x=>x>=n.min);
   if(nx!=null)l2=t('nextWs')(fmt(nx));else if(!ts.length&&h.lw!=null&&n.min<=h.lw)l2=t('lastWs')(fmt(h.lw));else if(h.lw!=null||ts.length)l2=t('wsDone')}
  if(!on&&h&&n.min<h.o)l2=l2||'';
- b.innerHTML=`<span class="dot${on?' on':''}"></span><span><b>${esc(l1)}</b>${l2?`<small>${esc(l2)}</small>`:''}</span><span class="go" aria-hidden="true">‹</span>`;$('#todayw').hidden=false;$('#tcall').innerHTML=`<span>${CT('04-0000000')[1]}</span>${esc(t('contact'))}`;$('#tcall').hidden=!CFG.contact.length;
+ b.innerHTML=`<span class="dot${on?' on':''}"></span><span><b>${esc(l1)}</b>${l2?`<small>${esc(l2)}</small>`:''}</span><span class="go" aria-hidden="true">‹</span>`;$('#todayw').hidden=false;
 }
-$('#today').onclick=()=>go('work');$('#tcall').onclick=()=>go('contact');
+$('#today').onclick=()=>go('work');
 setInterval(()=>{if(cur=='home'&&!document.hidden)renderToday()},60000);
 
 /* ===== games ===== */
