@@ -427,7 +427,7 @@ Object.assign(T.ar,{games:'ألعاب للأطفال',gamesS:'متعة أثنا�
  openNow:'مفتوح الآن',until:h=>`حتى ${h}`,closedNow:'مغلق الآن',opensToday:h=>`يفتح اليوم الساعة ${h}`,opensOn:(d,h)=>`يفتح ${d} الساعة ${h}`,tomorrow:'غدًا',days:['يوم الأحد','يوم الإثنين','يوم الثلاثاء','يوم الأربعاء','يوم الخميس','يوم الجمعة','يوم السبت'],
  nextWs:h=>`الورشة القادمة الساعة ${h}`,lastWs:h=>`آخر دخول للورشة الساعة ${h}`,wsDone:'انتهت ورشات اليوم',todayH:h=>`اليوم: ${h}`});
 /* opening hours (Degania branch, from galita.co.il/contact). Editable in the sheet. */
-Object.assign(CFG,{hWeek:'10:00-16:30',hFri:'10:00-15:30',hSat:'',lwWeek:'15:00',lwFri:'14:00',hAug:'10:00-18:30',lwAug:'17:00',wsTimes:''});
+Object.assign(CFG,{hWeek:'10:00-16:30',hFri:'10:00-15:30',hSat:'',lwWeek:'15:00',lwFri:'14:00',hAug:'10:00-18:30',lwAug:'17:00',wsTimes:'',wsSunWed:'10:00-15:00',wsThu:'10:00-16:00',wsFri:'10:00-14:00'});
 CFG.social=[['Instagram','https://www.instagram.com/galitachocolate/']];
 CFG.contact=[['סניף דגניה · טלפון','04-6755608'],['סניף דגניה · וואטסאפ','https://wa.me/972547540069'],['סניף צובה · טלפון','02-5347650'],['סניף צובה · וואטסאפ','https://wa.me/972544413781'],['טופס יצירת קשר באתר גליתא','https://www.galita.co.il/contact/']];
 const ALG=[['ללא גלוטן','Gluten-free','Без глютена','خالٍ من الغلوتين'],['גלוטן','Gluten','Глютен','غلوتين'],['חלב','Milk','Молоко','حليب'],['ביצים','Eggs','Яйца','بيض'],['אגוזים','Nuts','Орехи','مكسرات'],['בוטנים','Peanuts','Арахис','فول سوداني'],['סויה','Soy','Соя','صويا'],['שומשום','Sesame','Кунжут','سمسم'],['דגים','Fish','Рыба','سمك']];
@@ -657,7 +657,9 @@ function renderToday(){
  else if(h&&n.min<h.c){on=true;l1=`${t('openNow')} · ${t('until')(fmt(h.c))}`}
  else{let k=1,nh=null;for(;k<=7;k++){nh=dayHours((n.d+k)%7,n.m);if(nh)break}
   l1=t('closedNow')+(nh?` · ${t('opensOn')(k==1?t('tomorrow'):t('days')[(n.d+k)%7],fmt(nh.o))}`:'')}
- if(h&&n.min<h.c){const ts=String(CFG.wsTimes||'').split(/[,،;\s]+/).map(hm).filter(x=>x!=null).sort((a,b)=>a-b).filter(x=>h.lw==null||x<=h.lw);
+ if(h&&n.min<h.c){let ts=String(CFG.wsTimes||'').split(/[,،;\s]+/).map(hm).filter(x=>x!=null).sort((a,b)=>a-b).filter(x=>h.lw==null||x<=h.lw);
+  if(!ts.length){const r=(String(n.d==5?CFG.wsFri:n.d==4?CFG.wsThu:n.d<4?CFG.wsSunWed:'').match(/\d{1,2}[:.]\d{2}/g)||[]).map(hm);
+   if(r.length==2){let e=r[1];if(n.m==8&&n.d<5&&hm(CFG.lwAug)!=null)e=Math.max(e,hm(CFG.lwAug));for(let x=r[0];x<=e;x+=60)ts.push(x)}}
   const nx=ts.find(x=>x>=n.min);
   if(nx!=null)l2=t('nextWs')(fmt(nx));else if(!ts.length&&h.lw!=null&&n.min<=h.lw)l2=t('lastWs')(fmt(h.lw));else if(h.lw!=null||ts.length)l2=t('wsDone')}
  if(!on&&h&&n.min<h.o)l2=l2||'';
@@ -732,7 +734,7 @@ function applySheet(S){
   menu[idx[c]][1].push([n,r[4]||'',r[6]||'',r[8]||'',pr,[r[3]||'',r[5]||'',r[7]||'',r[9]||''],(r[11]||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean)])});
  if(menu.length){M.length=0;menu.forEach(x=>M.push(x))}
  const map={name:'name',tag:'tag',treasureIntro:'treasI',treasureWin:'winS',loyaltyGift:'full',footer:'foot'},para={story:'storyP',workshops:'workP',kosher:'kosherP'};
- const set={wifiName:'ssid',wifiPassword:'wifiPass',bookingLink:'bookUrl',reviewLink:'reviewUrl',phone:'phone',kosherImage:'kosherImg',hoursWeek:'hWeek',hoursFri:'hFri',hoursSat:'hSat',lastWorkshopWeek:'lwWeek',lastWorkshopFri:'lwFri',hoursAugust:'hAug',lastWorkshopAugust:'lwAug',workshopTimes:'wsTimes'};
+ const set={wifiName:'ssid',wifiPassword:'wifiPass',bookingLink:'bookUrl',reviewLink:'reviewUrl',phone:'phone',kosherImage:'kosherImg',hoursWeek:'hWeek',hoursFri:'hFri',hoursSat:'hSat',lastWorkshopWeek:'lwWeek',lastWorkshopFri:'lwFri',hoursAugust:'hAug',lastWorkshopAugust:'lwAug',workshopTimes:'wsTimes',workshopsSunWed:'wsSunWed',workshopsThu:'wsThu',workshopsFri:'wsFri'};
  const soc=(S.tx||[]).filter(r=>(r[0]||'').trim()=='social'&&https((r[3]||'').trim())).map(r=>[(r[2]||'').trim()||'Link',r[3].trim()]);if((S.tx||[]).some(r=>(r[0]||'').trim()=='social'))CFG.social=soc;
  const con=(S.tx||[]).filter(r=>(r[0]||'').trim()=='contact'&&CT(String(r[3]||''))).map(r=>[(r[2]||'').trim(),String(r[3]).trim()]);if((S.tx||[]).some(r=>(r[0]||'').trim()=='contact'))CFG.contact=con;
  (S.tx||[]).slice(1).forEach(r=>{const k=(r[0]||'').trim();if(k=='social'||k=='contact')return;
@@ -768,7 +770,7 @@ let A=null,CAT=[],atab='menu',dirty=false,apw='';
 try{apw=sessionStorage.getItem('galita.pw')||''}catch(e){}
 const LN=['עברית','English','Русский','العربية'];
 const api=async b=>{const r=await fetch(CFG.apiUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({pw:apw},b))});return r.json()};
-const SETK={wifiName:1,wifiPassword:1,bookingLink:1,reviewLink:1,phone:1,kosherImage:1,hoursWeek:1,hoursFri:1,hoursSat:1,lastWorkshopWeek:1,lastWorkshopFri:1,hoursAugust:1,lastWorkshopAugust:1,workshopTimes:1};
+const SETK={wifiName:1,wifiPassword:1,bookingLink:1,reviewLink:1,phone:1,kosherImage:1,hoursWeek:1,hoursFri:1,hoursSat:1,lastWorkshopWeek:1,lastWorkshopFri:1,hoursAugust:1,lastWorkshopAugust:1,workshopTimes:1,workshopsSunWed:1,workshopsThu:1,workshopsFri:1};
 function fromSheet(d){
  A=JSON.parse(JSON.stringify(d));
  const cat={};(A.cats||[]).slice(1).forEach(r=>{if(r[0])cat[r[0]]=r});
