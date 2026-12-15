@@ -35,6 +35,7 @@ header p{margin:2px 0 0;color:var(--soft);font-size:14px}
 .cw{position:relative;margin-bottom:16px}
 .cnav{position:absolute;top:50%;translate:0 -50%;width:40px;height:40px;border-radius:50%;border:0;background:#fffc;color:#4a2a1a;font-size:20px;display:grid;place-items:center}
 .cnav[hidden]{display:none}
+.sh{font-size:19px;font-weight:800;color:var(--acc);margin:22px 0 6px}.sh:first-child{margin-top:0}
 .cnav.p{left:10px}.cnav.n{right:10px}
 .dots{position:absolute;bottom:12px;inset-inline-end:20px;display:flex;gap:5px}
 .dots i{width:7px;height:7px;border-radius:9px;background:#fff8}.dots i.on{width:20px;background:#fff}
@@ -471,7 +472,7 @@ function renderWifi(){
 
 /* text pages */
 function renderTexts(){
- $('#storyTxt').innerHTML=t('storyP').map(p=>`<p>${esc(p)}</p>`).join('');
+ $('#storyTxt').innerHTML=t('storyP').map(p=>/^#\s*/.test(p)?`<h3 class="sh">${esc(p.replace(/^#\s*/,''))}</h3>`:`<p>${esc(p)}</p>`).join('');
  $('#workTxt').innerHTML=t('workP').map(p=>`<p>${esc(p)}</p>`).join('')+`<a class="btn" href="${esc(CFG.bookUrl)}" target="_blank" rel="noopener">${esc(t('book'))}</a>`+(CFG.phone?`<a class="btn" href="tel:${esc(CFG.phone)}">${esc(t('call'))} · ${esc(CFG.phone)}</a>`:'')+(CFG.contact.length?`<button class="btn" type="button" style="background:var(--accbg);color:var(--ink)" onclick="go('contact')">${esc(t('contact'))}</button>`:'');
  $('#kosherTxt').innerHTML=t('kosherP').map(p=>`<p>${esc(p)}</p>`).join('')+(CFG.kosherImg?`<a href="${esc(CFG.kosherImg)}" target="_blank" rel="noopener"><img src="${esc(CFG.kosherImg)}" alt="" style="width:100%;border-radius:14px;display:block"></a>`:`<p class="note">${esc(t('kosherN'))}</p>`);
 }
